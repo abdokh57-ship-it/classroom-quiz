@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>اختبارات صفية بالرمز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Rubik",system-ui,sans-serif;color:#173a5e;min-height:100dvh;
+    background:linear-gradient(180deg,#7ed6ff 0%,#b8ecff 34%,#e8fbff 58%,#d9f7c4 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.font-display{font-family:"Baloo Bhaijaan 2","Rubik",sans-serif}
+  button{font-family:inherit;cursor:pointer;border:none}
+  input,textarea,select{font-family:inherit}
+  .hidden{display:none!important}
+
+  /* ---------- scenery ---------- */
+  .sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+  .sun{position:absolute;top:26px;inset-inline-start:26px;width:104px;height:104px;border-radius:50%;
+    background:radial-gradient(circle at 38% 34%,#fff7ae,#ffd93b 58%,#ffb703);
+    box-shadow:0 0 0 14px rgba(255,217,59,.28),0 0 70px 26px rgba(255,205,40,.45),inset -10px -12px 0 rgba(240,150,0,.25);
+    animation:sunbob 5s ease-in-out infinite}
+  .sun::before,.sun::after{content:"";position:absolute;top:40px;width:11px;height:15px;border-radius:50%;background:#7a4a00}
+  .sun::before{inset-inline-start:30px}.sun::after{inset-inline-end:30px}
+  .sun .smile{position:absolute;top:52px;left:50%;transform:translateX(-50%);width:38px;height:20px;
+    border-bottom:5px solid #7a4a00;border-radius:0 0 40px 40px}
+  .sun .cheek{position:absolute;top:56px;width:16px;height:11px;border-radius:50%;background:rgba(255,120,120,.65)}
+  @keyframes sunbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(9px) rotate(2deg)}}
+  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.95;
+    box-shadow:inset -8px -10px 0 rgba(170,220,245,.55),0 10px 24px rgba(90,160,210,.18);animation:drift linear infinite}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud::before{width:55%;height:150%;top:-85%;inset-inline-start:14%}
+  .cloud::after{width:38%;height:105%;top:-55%;inset-inline-end:12%}
+  @keyframes drift{from{transform:translateX(6vw)}to{transform:translateX(-6vw)}}
+  .balloon{position:absolute;width:54px;height:68px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;
+    box-shadow:inset -12px -8px 0 rgba(0,0,0,.12),inset 10px 12px 0 rgba(255,255,255,.35);
+    animation:floaty 6s ease-in-out infinite}
+  .balloon::after{content:"";position:absolute;top:100%;left:50%;width:2px;height:56px;
+    background:repeating-linear-gradient(180deg,rgba(90,90,90,.55) 0 4px,transparent 4px 8px)}
+  @keyframes floaty{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-18px) rotate(3deg)}}
+  .star-deco{position:absolute;color:#ffd93b;text-shadow:0 3px 0 rgba(230,160,0,.45);animation:twinkle 2.6s ease-in-out infinite}
+  @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(14deg)}}
+  .hill{position:absolute;bottom:-130px;border-radius:50%}
+  @media (prefers-reduced-motion:reduce){.sun,.cloud,.balloon,.star-deco{animation:none}}
+  @media(max-width:620px){
+    .sun{animation:none;transform:scale(.55);transform-origin:top right;top:6px;inset-inline-start:6px}
+    .cloud{opacity:.5}.balloon{opacity:.6}.star-deco{opacity:.7}
+    .hero{padding-top:78px}
+  }
+
+  .wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:20px 16px 44px}
+
+  /* ---------- home ---------- */
+  .hero{text-align:center;padding:34px 8px 6px}
+  .hero h1{font-size:clamp(2.3rem,7.5vw,4rem);margin:0;line-height:1.15;color:#0d4d8f;
+    text-shadow:0 3px 0 #fff,0 7px 0 rgba(13,77,143,.16)}
+  .hero h1 .hl{color:#ff6b35}
+  .hero p{font-size:clamp(1.02rem,3.4vw,1.3rem);font-weight:600;color:#1d5c8f;margin:10px auto 0;max-width:560px}
+  .hero-animals{font-size:clamp(2rem,8vw,3.2rem);letter-spacing:.35em;margin-top:14px;
+    filter:drop-shadow(0 6px 6px rgba(20,80,130,.25))}
+  .role-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+  @media(max-width:620px){.role-cards{grid-template-columns:1fr}}
+  .role-card{border-radius:30px;padding:30px 22px 26px;text-align:center;color:#fff;position:relative;overflow:hidden;
+    transition:transform .15s ease;min-height:210px}
+  .role-card:active{transform:scale(.975)}
+  .role-card::before{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,0) 46%)}
+  .role-teacher{background:linear-gradient(160deg,#ff9f43,#ff6b35);box-shadow:0 12px 0 #d94f1e,0 26px 38px rgba(217,79,30,.35)}
+  .role-student{background:linear-gradient(160deg,#38c6f4,#1479d6);box-shadow:0 12px 0 #0d5aa8,0 26px 38px rgba(20,121,214,.35)}
+  .role-card .big{font-size:4.4rem;line-height:1;filter:drop-shadow(0 8px 8px rgba(0,0,0,.22))}
+  .role-card h2{font-size:2.1rem;margin:10px 0 4px;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+  .role-card p{margin:0;font-weight:600;font-size:1.02rem;opacity:.96}
+  .home-note{text-align:center;margin-top:30px;font-weight:600;color:#1d5c8f;font-size:1rem}
+
+  /* ---------- panels ---------- */
+  .panel{background:rgba(255,255,255,.94);border-radius:28px;padding:24px 22px;margin-top:22px;
+    box-shadow:0 10px 0 rgba(120,190,235,.5),0 24px 44px rgba(25,95,160,.20)}
+  .panel h2{margin:0 0 6px;font-size:1.7rem;color:#0d4d8f}
+  .panel .sub{margin:0 0 16px;color:#3d6d99;font-weight:500}
+  .back-btn{background:#fff;color:#1479d6;font-weight:700;font-size:1rem;border-radius:999px;
+    padding:10px 20px;min-height:44px;box-shadow:0 4px 0 rgba(120,190,235,.7)}
+  .identity{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+    background:linear-gradient(120deg,#fff3d6,#ffe3ec);border:3px dashed #ffb703;border-radius:20px;
+    padding:12px 16px;margin:14px 0;font-weight:700;color:#7a4a00;font-size:1.06rem;text-align:center}
+  label.fld{display:block;font-weight:700;color:#0d4d8f;margin:14px 0 6px}
+  input[type=text],textarea,select{width:100%;border:3px solid #bfe6fb;border-radius:16px;padding:13px 15px;
+    font-size:1.06rem;background:#f4fbff;color:#173a5e;outline:none;min-height:50px}
+  input[type=text]:focus,textarea:focus{border-color:#38c6f4;background:#fff}
+  textarea{min-height:130px;resize:vertical;line-height:1.7}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+  .tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 6px}
+  .tab{background:#e6f5ff;color:#0d5aa8;font-weight:700;font-size:1rem;border-radius:999px;
+    padding:11px 18px;min-height:46px;box-shadow:0 4px 0 #bfe0f7}
+  .tab.on{background:linear-gradient(160deg,#38c6f4,#1479d6);color:#fff;box-shadow:0 4px 0 #0d5aa8}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+  .chip{background:#fff7e0;color:#8a5a00;font-weight:700;border:2.5px solid #ffd93b;border-radius:999px;
+    padding:10px 17px;min-height:44px;font-size:1rem}
+  .chip.on{background:#ffd93b;color:#6b4400}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;
+    font-family:"Baloo Bhaijaan 2",sans-serif;border-radius:999px;padding:15px 30px;font-size:1.22rem;
+    min-height:58px;color:#fff;transition:transform .12s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-green{background:linear-gradient(160deg,#5ad66f,#22a84b);box-shadow:0 7px 0 #17803a,0 16px 26px rgba(34,168,75,.35)}
+  .btn-orange{background:linear-gradient(160deg,#ff9f43,#ff6b35);box-shadow:0 7px 0 #d94f1e,0 16px 26px rgba(255,107,53,.35)}
+  .btn-blue{background:linear-gradient(160deg,#38c6f4,#1479d6);box-shadow:0 7px 0 #0d5aa8,0 16px 26px rgba(20,121,214,.35)}
+  .btn-ghost{background:#fff;color:#0d5aa8;box-shadow:0 5px 0 #bfe0f7;font-size:1.05rem;padding:12px 24px;min-height:50px}
+  .btn:disabled{opacity:.55;pointer-events:none}
+  .center{text-align:center}
+  .mt{margin-top:20px}
+
+  /* question review */
+  .qcard{background:#f4fbff;border:3px solid #d8f0fd;border-radius:20px;padding:15px;margin-top:13px}
+  .qcard .qhead{display:flex;align-items:center;gap:10px}
+  .qnum{background:#1479d6;color:#fff;font-weight:800;border-radius:50%;width:36px;height:36px;flex:0 0 36px;
+    display:flex;align-items:center;justify-content:center;font-size:1.05rem}
+  .qcard input.qtext{flex:1;font-weight:700}
+  .del{background:#ffe3e3;color:#d63a3a;font-weight:800;border-radius:50%;width:42px;height:42px;flex:0 0 42px;font-size:1.1rem}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+  @media(max-width:620px){.opts{grid-template-columns:1fr}}
+  .opt-row{display:flex;align-items:center;gap:8px}
+  .opt-row input[type=text]{padding:10px 12px;min-height:46px}
+  .correct-pick{flex:0 0 auto;background:#fff;border:3px solid #cfe8f8;color:#9db8cc;border-radius:50%;
+    width:44px;height:44px;font-size:1.25rem;font-weight:800}
+  .correct-pick.on{background:#22a84b;border-color:#22a84b;color:#fff}
+  .hint{color:#5b84a8;font-size:.95rem;font-weight:500;line-height:1.7}
+
+  /* ---------- teacher live ---------- */
+  .live-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+  @media(max-width:820px){.live-grid{grid-template-columns:1fr}}
+  .join-card{text-align:center}
+  .join-card .scan-txt{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.45rem;font-weight:800;color:#0d4d8f;margin:0 0 12px}
+  #qr-box{display:flex;justify-content:center;background:#fff;border:5px solid #ffd93b;border-radius:22px;
+    padding:16px;width:fit-content;margin:0 auto;box-shadow:0 10px 24px rgba(180,130,0,.22)}
+  #qr-box img,#qr-box canvas{display:block}
+  .code-big{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:3.4rem;font-weight:800;letter-spacing:.14em;
+    color:#ff6b35;line-height:1.1;margin:14px 0 2px;direction:ltr}
+  .code-lbl{font-weight:700;color:#3d6d99;margin:0}
+  .code-page-title{text-align:center;font-size:clamp(1.9rem,6vw,2.6rem);color:#0d4d8f;margin:2px 0 4px;
+    text-shadow:0 3px 0 #fff}
+  .code-page-sub{text-align:center;font-weight:700;color:#1d5c8f;margin:0 0 16px}
+  .live-status{border-radius:16px;padding:12px 14px;font-weight:800;line-height:1.7;margin:14px 0 0}
+  .live-status.waiting{background:#fff7e0;color:#7a4a00;border:3px solid #ffd93b}
+  .live-status.ready{background:#e2f8e6;color:#146c31;border:3px solid #5ad66f}
+  .live-status.failed{background:#fff0f0;color:#a11f1f;border:3px solid #ffb3b3}
+  .qr-fallback{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:3rem;font-weight:800;letter-spacing:.12em;
+    color:#ff6b35;direction:ltr;line-height:1.2;padding:34px 10px;text-align:center}
+  .stat-row{display:flex;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+  .stat{flex:1;min-width:120px;background:#f4fbff;border:3px solid #d8f0fd;border-radius:18px;
+    padding:12px;text-align:center}
+  .stat .n{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2rem;font-weight:800;color:#1479d6;line-height:1}
+  .stat .t{font-weight:700;color:#3d6d99;font-size:.95rem}
+  .student-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+  .stu{background:#fff7e0;border:2.5px solid #ffd93b;border-radius:999px;padding:7px 15px;
+    font-weight:700;color:#7a4a00;font-size:1rem}
+  .stu.done{background:#e2f8e6;border-color:#5ad66f;color:#146c31}
+  .empty-note{color:#7fa3c2;font-weight:600;text-align:center;padding:16px 6px}
+  .res-q{background:#f4fbff;border:3px solid #d8f0fd;border-radius:18px;padding:14px 16px;margin-top:12px}
+  .res-q.hot{border-color:#ff8a5c;background:#fff4ec}
+  .res-q .rq{font-weight:800;color:#173a5e;font-size:1.05rem}
+  .hot-badge{display:inline-block;background:#ff6b35;color:#fff;font-weight:800;border-radius:999px;
+    padding:3px 13px;font-size:.88rem;margin-inline-start:8px;vertical-align:2px}
+  .bar{display:flex;height:26px;border-radius:999px;overflow:hidden;background:#e3eef7;margin-top:10px}
+  .bar .ok{background:linear-gradient(90deg,#5ad66f,#22a84b)}
+  .bar .bad{background:linear-gradient(90deg,#ff8a8a,#f04444)}
+  .bar-lbls{display:flex;justify-content:space-between;font-weight:700;font-size:.95rem;margin-top:6px}
+  .bar-lbls .ok-t{color:#17803a}.bar-lbls .bad-t{color:#d63a3a}
+
+  /* ---------- student ---------- */
+  .code-input{direction:ltr;text-align:center;font-size:2.2rem!important;font-weight:800;letter-spacing:.35em;
+    font-family:"Baloo Bhaijaan 2",sans-serif;padding:16px!important}
+  .animals{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:16px}
+  @media(max-width:520px){.animals{grid-template-columns:repeat(2,1fr)}}
+  .animal{background:#fff;border:4px solid #d8f0fd;border-radius:24px;padding:18px 6px 12px;text-align:center;
+    box-shadow:0 6px 0 #d8f0fd;transition:transform .12s ease;min-height:118px}
+  .animal:active{transform:scale(.95)}
+  .animal .face{font-size:3.4rem;line-height:1.1;display:block;filter:drop-shadow(0 5px 5px rgba(20,80,130,.25))}
+  .animal .nm{font-weight:800;color:#0d5aa8;font-size:1.05rem}
+  .animal.on{border-color:#ffb703;background:#fff7e0;box-shadow:0 6px 0 #ffb703}
+  .progress{height:20px;background:#e3eef7;border-radius:999px;overflow:hidden;margin:14px 0 4px}
+  .progress>div{height:100%;background:linear-gradient(90deg,#ffd93b,#ff9f43);border-radius:999px;transition:width .4s ease}
+  .q-progress-txt{font-weight:800;color:#3d6d99;text-align:center}
+  .quiz-q{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:clamp(1.6rem,5.6vw,2.3rem);font-weight:800;
+    color:#0d4d8f;text-align:center;margin:18px 4px 20px;line-height:1.45}
+  .answers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:620px){.answers{grid-template-columns:1fr}}
+  .ans{border-radius:22px;padding:20px 16px;font-size:1.3rem;font-weight:800;color:#fff;min-height:78px;
+    font-family:"Baloo Bhaijaan 2",sans-serif;position:relative;overflow:hidden;transition:transform .12s ease;
+    box-shadow:0 7px 0 rgba(0,0,0,.18)}
+  .ans::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.35),transparent 48%)}
+  .ans:active{transform:scale(.97)}
+  .ans.a0{background:linear-gradient(160deg,#ff8a5c,#f04444)}
+  .ans.a1{background:linear-gradient(160deg,#38c6f4,#1479d6)}
+  .ans.a2{background:linear-gradient(160deg,#ffc93b,#f59e0b)}
+  .ans.a3{background:linear-gradient(160deg,#5ad66f,#1d9e4b)}
+  .ans.a4{background:linear-gradient(160deg,#c084fc,#7c3aed)}
+  .ans.a5{background:linear-gradient(160deg,#f472b6,#db2777)}
+  .opt-tools{display:flex;flex-wrap:wrap;gap:9px;margin-top:11px;align-items:center}
+  .mini-btn{background:#e6f5ff;color:#0d5aa8;font-weight:800;border-radius:999px;
+    padding:9px 17px;min-height:42px;font-size:.98rem;box-shadow:0 3px 0 #bfe0f7}
+  .mini-btn:disabled{opacity:.45;pointer-events:none}
+  .opt-del{flex:0 0 auto;background:#ffe3e3;color:#d63a3a;font-weight:800;border-radius:50%;
+    width:40px;height:40px;font-size:1rem}
+  .opt-del:disabled{opacity:.4;pointer-events:none}
+  .sel-lbl{font-weight:800;color:#0d4d8f;margin:16px 0 2px}
+  .file-lbl{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:800;
+    font-family:"Baloo Bhaijaan 2",sans-serif;border-radius:999px;padding:13px 28px;font-size:1.12rem;
+    min-height:54px;color:#fff;background:linear-gradient(160deg,#38c6f4,#1479d6);
+    box-shadow:0 6px 0 #0d5aa8;cursor:pointer}
+  .ans:disabled{opacity:.85}
+  .ans.right{outline:5px solid #17803a;outline-offset:2px}
+  .ans.wrong{outline:5px solid #7a1f1f;outline-offset:2px;filter:saturate(.55)}
+  .feedback{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.6rem;font-weight:800;margin:20px 0 4px;min-height:2.2em}
+  .feedback.good{color:#17803a}.feedback.try{color:#d96a1e}
+  .stars-end{font-size:3.6rem;letter-spacing:.18em;text-align:center;margin:10px 0}
+  .done-msg{text-align:center;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:2rem;font-weight:800;color:#0d4d8f;margin:6px 0}
+  .spinner{width:64px;height:64px;border-radius:50%;border:9px solid #d8f0fd;border-top-color:#1479d6;
+    margin:26px auto;animation:spin 0.9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .err-box{background:#fff0f0;border:3px solid #ffb3b3;color:#a11f1f;border-radius:18px;padding:16px;
+    font-weight:700;text-align:center;line-height:1.8;margin-top:16px}
+  .toast{position:fixed;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    left:50%;transform:translateX(-50%) translateY(90px);background:#173a5e;color:#fff;font-weight:700;
+    border-radius:22px;padding:14px 22px;z-index:50;transition:transform .3s ease;max-width:92vw;text-align:center;line-height:1.6;
+    box-shadow:0 14px 30px rgba(10,40,80,.35)}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <div class="sun"><span class="smile"></span><span class="cheek" style="inset-inline-start:14px"></span><span class="cheek" style="inset-inline-end:14px"></span></div>
+  <div class="cloud" style="top:52px;inset-inline-end:8%;width:150px;height:44px;animation-duration:26s"></div>
+  <div class="cloud" style="top:150px;inset-inline-start:34%;width:110px;height:34px;animation-duration:34s"></div>
+  <div class="cloud" style="top:96px;inset-inline-end:38%;width:84px;height:26px;animation-duration:22s"></div>
+  <div class="balloon" style="top:190px;inset-inline-end:5%;background:radial-gradient(circle at 34% 28%,#ffb3c8,#f43f7f)"></div>
+  <div class="balloon" style="top:300px;inset-inline-start:3.5%;background:radial-gradient(circle at 34% 28%,#c4b5fd,#7c3aed);animation-delay:-2s;width:44px;height:56px"></div>
+  <div class="balloon" style="top:120px;inset-inline-end:22%;background:radial-gradient(circle at 34% 28%,#a7f3d0,#10b981);animation-delay:-4s;width:38px;height:48px"></div>
+  <span class="star-deco" style="top:210px;inset-inline-start:16%;font-size:2rem">★</span>
+  <span class="star-deco" style="top:70px;inset-inline-start:46%;font-size:1.5rem;animation-delay:-1s">★</span>
+  <span class="star-deco" style="top:330px;inset-inline-end:14%;font-size:1.7rem;animation-delay:-.5s">★</span>
+  <div class="hill" style="inset-inline-start:-160px;width:560px;height:300px;background:#9fe870;opacity:.75"></div>
+  <div class="hill" style="inset-inline-end:-180px;width:640px;height:330px;background:#7ede5a;opacity:.7"></div>
+</div>
+
+<main class="wrap">
+
+  <!-- ===== HOME ===== -->
+  <section id="screen-home">
+    <div class="hero">
+      <h1>اختبارات <span class="hl">صفّية</span> ممتعة</h1>
+      <p>المعلّم يجهّز الاختبار ويعرض صفحة الكود، والتلاميذ يدخلون بالرمز من أجهزتهم — بلا حسابات وبلا تنزيل.</p>
+      <div class="hero-animals" aria-hidden="true">🦁🐰🦊🐼🦉</div>
+    </div>
+    <div class="role-cards">
+      <button class="role-card role-teacher" id="go-teacher">
+        <span class="big">👩‍🏫</span>
+        <h2>أنا المعلّم</h2>
+        <p>أجهّز الأسئلة وأعرض الكود للصف</p>
+      </button>
+      <button class="role-card role-student" id="go-student">
+        <span class="big">🎒</span>
+        <h2>أنا الطالب</h2>
+        <p>أدخل رمز الاختبار وألعب وأتعلّم</p>
+      </button>
+    </div>
+    <p class="home-note" id="home-qr-note">📷 بتصوير الكود يفتح الاختبار عند التلميذ مباشرة ويدخل فيه، أو يكتب الرمز الرقمي.</p>
+  </section>
+
+  <!-- ===== TEACHER SETUP ===== -->
+  <section id="screen-teacher" class="hidden">
+    <button class="back-btn" data-home>→ رجوع</button>
+    <div class="panel">
+      <h2>👩‍🏫 صفحة المعلّم</h2>
+      <p class="sub">اكتب اسمك واسم المادة، جهّز الأسئلة، ثم ابدأ الاختبار لتفتح صفحة الكود على الشاشة.</p>
+      <div class="grid2">
+        <div>
+          <label class="fld" for="t-name">اسم المعلّم</label>
+          <input type="text" id="t-name" placeholder="مثال: الأستاذ عبدالستار" maxlength="40">
+        </div>
+        <div>
+          <label class="fld" for="t-subject">اسم مادة الاختبار</label>
+          <input type="text" id="t-subject" placeholder="مثال: اللغة العربية — الحروف" maxlength="60">
+        </div>
+      </div>
+      <div class="identity" id="t-identity">✏️ اختبارك سيظهر للتلاميذ باسمك واسم المادة</div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-tab="topic">📚 من موضوع</button>
+        <button class="tab" data-tab="paste">📋 لصق أسئلة</button>
+        <button class="tab" data-tab="manual">✍️ كتابة سؤال</button>
+        <button class="tab" data-tab="demo">⭐ اختبار جاهز</button>
+        <button class="tab" data-tab="saved">💾 اختباراتي المحفوظة</button>
+      </div>
+
+      <div id="tab-topic">
+        <label class="fld" for="topic-input">شو عم تدرّس اليوم؟</label>
+        <input type="text" id="topic-input" placeholder="مثال: الحروف العربية، الحيوانات، الحساب…">
+        <div class="chips" id="topic-chips"></div>
+        <p class="sel-lbl">عمر الأطفال</p>
+        <div class="chips" id="age-chips">
+          <button class="chip" data-age="4-6">٤–٦ سنوات</button>
+          <button class="chip on" data-age="7-9">٧–٩ سنوات</button>
+          <button class="chip" data-age="10+">١٠ سنوات فأكثر</button>
+        </div>
+        <p class="sel-lbl">عدد الأسئلة</p>
+        <div class="chips" id="count-chips">
+          <button class="chip" data-count="4">4</button>
+          <button class="chip" data-count="6">6</button>
+          <button class="chip on" data-count="8">8</button>
+          <button class="chip" data-count="10">10</button>
+          <button class="chip" data-count="15">15</button>
+          <button class="chip" data-count="20">20</button>
+          <button class="chip" data-count="30">30</button>
+        </div>
+        <p class="sel-lbl">عدد الإجابات في كل سؤال</p>
+        <div class="chips" id="opts-chips">
+          <button class="chip" data-opts="2">إجابتان</button>
+          <button class="chip" data-opts="3">3 إجابات</button>
+          <button class="chip on" data-opts="4">4 إجابات</button>
+        </div>
+        <button class="btn btn-blue" id="topic-gen">جهّز الأسئلة ✨</button>
+        <p class="hint">العمر يضبط عدد الإجابات وصعوبة الاختيار من بنك الموضوع، وبإمكانك تغيير عدد الإجابات بنفسك. إذا طلبت أسئلة أكثر مما في بنك الموضوع نكمل من بقية المواضيع ونخبرك. وكل سؤال قابل للتعديل والحذف وإضافة إجابات أو حذفها (من إجابتين إلى 6) قبل البدء.</p>
+      </div>
+
+      <div id="tab-paste" class="hidden">
+        <label class="fld" for="paste-input">الصق أسئلتك، كل سؤال في سطر (بلا حدّ لعدد الأسئلة):</label>
+        <textarea id="paste-input" placeholder="ما لون السماء؟ | أزرق | أحمر، أخضر، أصفر&#10;كم عدد أيام الأسبوع؟ | ٥ | ٦ | ٧ | ٨ | ٩ | 3"></textarea>
+        <p class="hint">صيغتان تعملان، وعدد الإجابات حرّ من إجابتين إلى 6 في كل سؤال:<br>
+        ١) السؤال | الإجابة الصحيحة | الخيارات الخاطئة مفصولة بفاصلة (مثال السطر الأول فوق).<br>
+        ٢) السؤال | خيار | خيار | خيار… | رقم الجواب الصحيح في النهاية، أو نجمة * قبل الجواب الصحيح بدل الرقم.</p>
+        <button class="btn btn-ghost" id="paste-example">املأ بالمثال لأجرّب</button>
+        <button class="btn btn-blue" id="paste-gen">حوّلها إلى أسئلة ✨</button>
+      </div>
+
+      <div id="tab-manual" class="hidden">
+        <label class="fld" for="m-q">السؤال</label>
+        <input type="text" id="m-q" placeholder="اكتب السؤال هنا">
+        <div class="opts" id="m-opts"></div>
+        <div class="opt-tools">
+          <button class="mini-btn" id="m-add-opt">➕ أضف إجابة</button>
+          <span class="hint" id="m-opts-note"></span>
+        </div>
+        <p class="hint">اضغط ✓ بجانب الجواب الصحيح. عدد الإجابات حرّ: من إجابتين إلى 6، أضف أو احذف بـ ✕ بجانب أي إجابة.</p>
+        <button class="btn btn-blue" id="manual-add">أضف السؤال ➕</button>
+      </div>
+
+      <div id="tab-demo" class="hidden">
+        <p class="hint" style="font-size:1.05rem">اختبار جاهز عن الحروف والحيوانات للتجربة الفورية مع الصف. اختر عدد أسئلته:</p>
+        <div class="chips" id="demo-count-chips">
+          <button class="chip" data-demo-count="4">4 أسئلة</button>
+          <button class="chip on" data-demo-count="8">8 أسئلة</button>
+          <button class="chip" data-demo-count="12">12 سؤالاً</button>
+          <button class="chip" data-demo-count="16">16 سؤالاً</button>
+        </div>
+        <button class="btn btn-orange" id="demo-load">حمّل الاختبار الجاهز ⭐</button>
+      </div>
+
+      <div id="tab-saved" class="hidden">
+        <p class="hint" style="font-size:1.05rem">احفظ اختبارك الحالي (الاسم والمادة والأسئلة بإجاباتها) ملفاً عندك، وافتحه في أي وقت لتعيد استخدامه كما هو أو تعدّله.</p>
+        <div class="opt-tools">
+          <button class="btn btn-green" id="save-quiz">💾 حفظ نسخة من الاختبار</button>
+          <button class="btn btn-ghost" id="copy-quiz">نسخ الاختبار كنص 📋</button>
+        </div>
+        <p class="sel-lbl">فتح اختبار محفوظ</p>
+        <label class="file-lbl" for="open-quiz-file">📂 اختر ملف الاختبار المحفوظ</label>
+        <input type="file" id="open-quiz-file" accept=".json,.txt,application/json,text/plain" class="hidden">
+        <p class="hint">النص المنسوخ يلصق في تبويب «لصق أسئلة» فيعود اختباراً كاملاً بنفس عدد الإجابات في كل سؤال.</p>
+      </div>
+
+      <h3 class="font-display" style="color:#0d4d8f;font-size:1.35rem;margin:26px 0 2px">أسئلة الاختبار <span id="q-count"></span></h3>
+      <div id="q-list"></div>
+      <p class="empty-note" id="q-empty">لسّا ما في أسئلة — جهّزها من إحدى الطرق فوق 👆</p>
+      <div class="opt-tools">
+        <button class="mini-btn" id="add-blank-q">➕ أضف سؤالاً فارغاً</button>
+        <span class="hint">بلا حدّ لعدد الأسئلة، وكل سؤال من إجابتين إلى 6 إجابات.</span>
+      </div>
+
+      <div class="center mt">
+        <button class="btn btn-green" id="start-quiz" style="font-size:1.45rem;padding:18px 44px">🚀 ابدأ الاختبار وافتح صفحة الكود</button>
+        <div class="err-box hidden" id="start-err" role="alert"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TEACHER LIVE ===== -->
+  <section id="screen-live" class="hidden">
+    <h2 class="code-page-title">📷 صفحة الكود</h2>
+    <p class="code-page-sub">اعرض هذه الصفحة على الشاشة، وخَلِّها مفتوحة طوال الاختبار.</p>
+    <div class="identity" id="live-identity"></div>
+    <div class="live-grid">
+      <div class="panel join-card" style="margin-top:0">
+        <p class="scan-txt">رمز دخول التلاميذ</p>
+        <div id="qr-box" aria-label="كود QR لفتح الاختبار عند التلميذ"></div>
+        <p class="code-big" id="live-code">------</p>
+        <p class="code-lbl" id="qr-hint">يصوّر التلميذ الكود بكاميرا جهازه فيفتح الاختبار عنده مباشرة ويدخل فيه، أو يكتب الرمز في صفحة الطالب</p>
+        <p class="live-status waiting" id="live-status" role="status">عم نجهّز الاتصال…</p>
+        <button class="btn btn-orange mt hidden" id="retry-host">إعادة محاولة الاتصال 🔄</button>
+        <div><button class="btn btn-ghost mt" id="end-quiz">إنهاء الاختبار</button></div>
+      </div>
+      <div>
+        <div class="panel" style="margin-top:0">
+          <h2>النتائج مباشرة 📊</h2>
+          <div class="stat-row">
+            <div class="stat"><div class="n" id="stat-joined">0</div><div class="t">طالب دخل</div></div>
+            <div class="stat"><div class="n" id="stat-done">0</div><div class="t">أنهى الاختبار</div></div>
+            <div class="stat"><div class="n" id="stat-answers">0</div><div class="t">جواب وصل</div></div>
+          </div>
+          <div class="student-chips" id="student-chips"></div>
+          <p class="empty-note" id="no-students">ما دخل حدا لسّا… اعرض صفحة الكود على الشاشة وخَلِّ التلاميذ يكتبوا الرمز في صفحة الطالب.</p>
+        </div>
+        <div class="panel">
+          <h2>كل سؤال كيف مشي؟</h2>
+          <p class="sub">السؤال الأكثر خطأً مميَّز لتعيد شرحه للصف.</p>
+          <div id="results-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STUDENT JOIN ===== -->
+  <section id="screen-join" class="hidden">
+    <button class="back-btn" data-home>→ رجوع</button>
+    <div class="panel center">
+      <h2 style="font-size:2rem">🎒 أهلاً بك يا بطل!</h2>
+      <p class="sub" style="font-size:1.1rem">اكتب رمز الاختبار الذي يعرضه المعلّم في صفحة الكود.</p>
+      <input type="text" id="join-code" class="code-input" inputmode="numeric" autocomplete="off"
+             maxlength="6" placeholder="------" aria-label="رمز الاختبار من ستة أرقام">
+      <div class="mt"><button class="btn btn-green" id="join-btn" style="font-size:1.4rem;padding:17px 46px">ادخل الاختبار 🚀</button></div>
+      <div id="join-err"></div>
+    </div>
+  </section>
+
+  <!-- ===== STUDENT CONNECTING / ANIMAL ===== -->
+  <section id="screen-animal" class="hidden">
+    <div class="panel center">
+      <div id="connecting">
+        <div class="spinner"></div>
+        <h2>عم نوصّلك بالاختبار…</h2>
+        <p class="sub" id="connecting-sub">لحظة صغيرة يا بطل ⏳</p>
+        <div id="connect-err"></div>
+      </div>
+      <div id="pick-animal" class="hidden">
+        <div class="identity" id="student-identity"></div>
+        <h2 style="font-size:1.9rem">اختر صديقك الحيوان 🐾</h2>
+        <p class="sub">هو سيرافقك في الاختبار بدل اسمك</p>
+        <div class="animals" id="animals"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STUDENT QUIZ ===== -->
+  <section id="screen-quiz" class="hidden">
+    <div class="identity" id="quiz-identity"></div>
+    <div class="panel">
+      <p class="q-progress-txt" id="q-progress-txt"></p>
+      <div class="progress"><div id="q-progress-bar" style="width:0%"></div></div>
+      <p class="quiz-q" id="quiz-q"></p>
+      <div class="answers" id="answers"></div>
+      <p class="feedback" id="feedback"></p>
+      <div class="center"><button class="btn btn-green hidden" id="next-q">السؤال التالي ←</button></div>
+    </div>
+  </section>
+
+  <!-- ===== STUDENT DONE ===== -->
+  <section id="screen-done" class="hidden">
+    <div class="panel center">
+      <div style="font-size:4.6rem" id="done-animal">🦁</div>
+      <p class="done-msg" id="done-msg">أحسنت يا بطل! 🎉</p>
+      <div class="stars-end" id="done-stars">⭐⭐⭐</div>
+      <p class="sub" style="font-size:1.15rem" id="done-detail"></p>
+      <p class="hint">وصلت نتيجتك إلى المعلّم. يمكنك إغلاق الصفحة الآن.</p>
+      <button class="btn btn-blue mt" data-home>العودة للبداية 🏠</button>
+    </div>
+  </section>
+
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var screens=["screen-home","screen-teacher","screen-live","screen-join","screen-animal","screen-quiz","screen-done"];
+function show(id){screens.forEach(function(s){$(s).classList.toggle("hidden",s!==id)});window.scrollTo(0,0)}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},3400)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+
+/* ================= question bank ================= */
+function Q(q,a,b,c,d,ok){return{q:q,options:[a,b,c,d],correct:ok}}
+var BANK={
+"الحروف العربية":[
+ Q("ما هو أول حرف في الأبجدية العربية؟","أ","ب","ت","ث",0),
+ Q("بأي حرف تبدأ كلمة «باب»؟","م","ب","س","ن",1),
+ Q("أي حرف يأتي بعد حرف «ت»؟","ب","ج","ث","ح",2),
+ Q("بأي حرف تنتهي كلمة «قمر»؟","ق","م","ر","ل",2),
+ Q("أي حرف له ثلاث نقاط من فوق؟","ش","س","ز","ر",0),
+ Q("بأي حرف تبدأ كلمة «شمس»؟","س","ص","ش","ض",2),
+ Q("أي حرف يشبه الصحن وله نقطة من فوق؟","ح","خ","ج","ع",1),
+ Q("كم عدد حروف الأبجدية العربية؟","26","28","30","24",1)],
+"الحيوانات":[
+ Q("ما أكبر حيوان يعيش على اليابسة؟","الزرافة","الفيل","الحصان","الأسد",1),
+ Q("ماذا يأكل الأرنب؟","اللحم","السمك","الجزر","العسل",2),
+ Q("أي طائر لا يستطيع الطيران؟","البطريق","العصفور","الحمامة","البومة",0),
+ Q("كم رجلاً للعنكبوت؟","ست","ثماني","أربع","عشر",1),
+ Q("ماذا نسمّي صغير البقرة؟","حمل","جرو","عجل","مهر",2),
+ Q("أي حيوان يخزّن الماء في سنامه؟","الحصان","الجمل","البقرة","الحمار",1),
+ Q("أين تعيش السمكة؟","في الشجرة","في الماء","في الرمل","في العش",1),
+ Q("ما أسرع حيوان على اليابسة؟","الأسد","الغزال","الفهد","الحصان",2)],
+"الحساب والأرقام":[
+ Q("كم يساوي 2 + 3؟","4","5","6","3",1),
+ Q("كم يساوي 7 − 4؟","2","3","4","5",1),
+ Q("ما الرقم الذي يأتي بعد 9؟","8","10","11","19",1),
+ Q("كم يساوي 5 + 5؟","9","10","11","15",1),
+ Q("معك 6 تفاحات وأكلت واحدة، كم بقي؟","4","5","6","7",1),
+ Q("أي رقم هو الأكبر؟","13","9","17","11",2),
+ Q("كم يساوي 3 + 4 + 2؟","8","9","10","7",1),
+ Q("عدّ بالاثنينات: 2، 4، 6، … ما التالي؟","7","8","9","10",1)],
+"الألوان والأشكال":[
+ Q("ما لون السماء في يوم صافٍ؟","أحمر","أزرق","أخضر","أسود",1),
+ Q("إذا مزجنا الأزرق والأصفر نحصل على…","بنفسجي","برتقالي","أخضر","وردي",2),
+ Q("كم ضلعاً للمثلث؟","أربعة","ثلاثة","خمسة","ستة",1),
+ Q("أي شكل ليس له زوايا؟","المربع","المثلث","الدائرة","المستطيل",2),
+ Q("ما لون الموز الناضج؟","أصفر","أحمر","بنفسجي","أبيض",0),
+ Q("كم ضلعاً للمربع؟","ثلاثة","أربعة","خمسة","اثنان",1),
+ Q("ما لون ورق الشجر؟","أزرق","أخضر","برتقالي","رمادي",1),
+ Q("أي شكل يشبه عجلة السيارة؟","المثلث","المربع","الدائرة","النجمة",2)],
+"علوم بسيطة":[
+ Q("ما الذي نحتاجه لنشرب ونعيش؟","الماء","الرمل","الحجر","الحديد",0),
+ Q("من أين يأتي ضوء النهار؟","القمر","الشمس","النجوم","المصباح",1),
+ Q("ماذا تحتاج النبتة لتنمو؟","الظلام","الماء والشمس","الثلج","الرمل",1),
+ Q("في أي فصل تتساقط أوراق الشجر؟","الربيع","الصيف","الخريف","الشتاء",2),
+ Q("كم يوماً في الأسبوع؟","خمسة","ستة","سبعة","ثمانية",2),
+ Q("ماذا نسمّي الماء المتجمّد؟","بخار","ثلج","مطر","ندى",1),
+ Q("أي حاسة نستخدمها للشم؟","العين","الأذن","الأنف","اللسان",2),
+ Q("كم شهراً في السنة؟","10","11","12","13",2)],
+"English للأطفال":[
+ Q("ما معنى كلمة Cat؟","كلب","قطة","طائر","سمكة",1),
+ Q("كيف نقول «أحمر» بالإنجليزية؟","Blue","Green","Red","Yellow",2),
+ Q("ما معنى كلمة Apple؟","موزة","تفاحة","برتقالة","عنبة",1),
+ Q("كيف نقول «شكراً» بالإنجليزية؟","Hello","Sorry","Thank you","Goodbye",2),
+ Q("ما معنى كلمة Dog؟","قطة","حصان","كلب","أرنب",2),
+ Q("كيف نقول «واحد» بالإنجليزية؟","Two","One","Three","Ten",1),
+ Q("ما معنى كلمة Sun؟","قمر","نجمة","شمس","غيمة",2),
+ Q("كيف نقول «صباح الخير» بالإنجليزية؟","Good night","Good morning","Goodbye","Please",1)]
+};
+var TOPIC_KEYS=[["حرف","الحروف العربية"],["عربي","الحروف العربية"],["حيوان","الحيوانات"],
+ ["حساب","الحساب والأرقام"],["رقم","الحساب والأرقام"],["أرقام","الحساب والأرقام"],["جمع","الحساب والأرقام"],
+ ["لون","الألوان والأشكال"],["ألوان","الألوان والأشكال"],["شكل","الألوان والأشكال"],["أشكال","الألوان والأشكال"],
+ ["علم","علوم بسيطة"],["علوم","علوم بسيطة"],["طبيعة","علوم بسيطة"],
+ ["english","English للأطفال"],["إنجليز","English للأطفال"],["انجليز","English للأطفال"]];
+function bankFor(topic){
+  var t=(topic||"").toLowerCase();
+  for(var i=0;i<TOPIC_KEYS.length;i++){if(t.indexOf(TOPIC_KEYS[i][0])>-1)return TOPIC_KEYS[i][1]}
+  if(BANK[topic])return topic;
+  return null;
+}
+var DEMO_POOL=BANK["الحروف العربية"].concat(BANK["الحيوانات"]);
+var MIN_OPTS=2,MAX_OPTS=6;
+function shuffled(arr){
+  var a=arr.slice();
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}
+  return a;
+}
+/* Keep the correct answer, drop wrong ones from the end until the
+   question has exactly n options (n within the bank's 4). */
+function trimOptions(item,n){
+  var opts=item.options.slice(),correct=item.correct;
+  while(opts.length>n){
+    var drop=-1;
+    for(var i=opts.length-1;i>=0;i--){if(i!==correct){drop=i;break}}
+    if(drop<0)break;
+    opts.splice(drop,1);
+    if(drop<correct)correct--;
+  }
+  return{q:item.q,options:opts,correct:correct};
+}
+var ANIMALS=[["🦁","الأسد"],["🐰","الأرنب"],["🦊","الثعلب"],["🐼","الباندا"],
+             ["🐸","الضفدع"],["🦉","البومة"],["🐢","السلحفاة"],["🦋","الفراشة"]];
+var PRAISE=["أحسنت يا بطل! 🌟","رائع! إجابة صحيحة 🎉","برافو عليك! 👏","ممتاز! أنت نجم ⭐","صحيح! واصل التألق 🚀"];
+var TRYAGAIN=["محاولة جميلة! 💪","قريب جداً! انظر إلى الجواب الصحيح 👀","لا بأس، نتعلّم من المحاولة 🌱"];
+
+/* ================= teacher state ================= */
+var questions=[];
+var teacher={peer:null,code:"",students:{},order:[]};
+
+function identityText(name,subject){
+  return "👩‍🏫 "+(name||"المعلّم")+"  •  📚 "+(subject||"اختبار صفّي");
+}
+function refreshIdentity(){
+  var n=$("t-name").value.trim(),s=$("t-subject").value.trim();
+  $("t-identity").textContent=(n||s)?identityText(n,s):"✏️ اختبارك سيظهر للتلاميذ باسمك واسم المادة";
+}
+$("t-name").addEventListener("input",refreshIdentity);
+$("t-subject").addEventListener("input",refreshIdentity);
+
+function renderQuestions(){
+  var list=$("q-list");list.innerHTML="";
+  $("q-empty").classList.toggle("hidden",questions.length>0);
+  $("q-count").textContent=questions.length?"("+questions.length+")":"";
+  questions.forEach(function(item,qi){
+    var card=document.createElement("div");card.className="qcard";
+    var head=document.createElement("div");head.className="qhead";
+    head.innerHTML='<span class="qnum">'+(qi+1)+'</span>';
+    var qt=document.createElement("input");qt.type="text";qt.className="qtext";qt.value=item.q;
+    qt.setAttribute("aria-label","نص السؤال "+(qi+1));
+    qt.addEventListener("input",function(){item.q=qt.value});
+    var del=document.createElement("button");del.className="del";del.textContent="✕";
+    del.setAttribute("aria-label","حذف السؤال "+(qi+1));
+    del.addEventListener("click",function(){questions.splice(qi,1);renderQuestions()});
+    head.appendChild(qt);head.appendChild(del);card.appendChild(head);
+    var opts=document.createElement("div");opts.className="opts";
+    item.options.forEach(function(opt,oi){
+      var row=document.createElement("div");row.className="opt-row";
+      var pick=document.createElement("button");
+      pick.className="correct-pick"+(item.correct===oi?" on":"");pick.textContent="✓";
+      pick.setAttribute("aria-label","هذا هو الجواب الصحيح");
+      pick.addEventListener("click",function(){item.correct=oi;renderQuestions()});
+      var inp=document.createElement("input");inp.type="text";inp.value=opt;
+      inp.setAttribute("aria-label","إجابة "+(oi+1));
+      inp.addEventListener("input",function(){item.options[oi]=inp.value});
+      var odel=document.createElement("button");odel.className="opt-del";odel.textContent="✕";
+      odel.setAttribute("aria-label","حذف الإجابة "+(oi+1));
+      odel.disabled=item.options.length<=MIN_OPTS;
+      odel.title=item.options.length<=MIN_OPTS?"أقل عدد للإجابات اثنتان":"حذف هذه الإجابة";
+      odel.addEventListener("click",function(){
+        if(item.options.length<=MIN_OPTS)return;
+        item.options.splice(oi,1);
+        if(item.correct===oi)item.correct=0;
+        else if(item.correct>oi)item.correct--;
+        renderQuestions();
+      });
+      row.appendChild(pick);row.appendChild(inp);row.appendChild(odel);opts.appendChild(row);
+    });
+    card.appendChild(opts);
+    var tools=document.createElement("div");tools.className="opt-tools";
+    var add=document.createElement("button");add.className="mini-btn";
+    add.textContent="➕ أضف إجابة";
+    add.disabled=item.options.length>=MAX_OPTS;
+    add.addEventListener("click",function(){
+      if(item.options.length>=MAX_OPTS)return;
+      item.options.push("");renderQuestions();
+      var cards=$("q-list").querySelectorAll(".qcard");
+      var inputs=cards[qi]?cards[qi].querySelectorAll(".opts input"):[];
+      if(inputs.length)inputs[inputs.length-1].focus();
+    });
+    var note=document.createElement("span");note.className="hint";
+    note.textContent=item.options.length+" إجابات"+(item.options.length>=MAX_OPTS?" (الحد الأقصى 6)":"");
+    tools.appendChild(add);tools.appendChild(note);card.appendChild(tools);
+    list.appendChild(card);
+  });
+}
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on")});
+    tab.classList.add("on");
+    ["topic","paste","manual","demo","saved"].forEach(function(k){
+      $("tab-"+k).classList.toggle("hidden",k!==tab.getAttribute("data-tab"))});
+  });
+});
+
+/* topic */
+var chipsBox=$("topic-chips");
+Object.keys(BANK).forEach(function(name){
+  var c=document.createElement("button");c.className="chip";c.textContent=name;
+  c.addEventListener("click",function(){
+    $("topic-input").value=name;
+    chipsBox.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+    c.classList.add("on");
+  });
+  chipsBox.appendChild(c);
+});
+/* teacher option selectors: age, question count, answers per question */
+var genOpts={age:"7-9",count:8,opts:4,demoCount:8};
+function chipGroup(boxId,attr,apply){
+  var box=$(boxId);if(!box)return;
+  box.querySelectorAll(".chip").forEach(function(c){
+    c.addEventListener("click",function(){
+      box.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});
+      c.classList.add("on");apply(c.getAttribute(attr));
+    });
+  });
+}
+function setOptsChip(n){
+  genOpts.opts=n;
+  $("opts-chips").querySelectorAll(".chip").forEach(function(c){
+    c.classList.toggle("on",parseInt(c.getAttribute("data-opts"),10)===n)});
+}
+chipGroup("age-chips","data-age",function(v){
+  genOpts.age=v;
+  /* younger children get fewer answers to choose from by default;
+     the teacher can still change the answers selector afterwards */
+  setOptsChip(v==="4-6"?3:4);
+});
+chipGroup("count-chips","data-count",function(v){genOpts.count=parseInt(v,10)});
+chipGroup("opts-chips","data-opts",function(v){genOpts.opts=parseInt(v,10)});
+chipGroup("demo-count-chips","data-demo-count",function(v){genOpts.demoCount=parseInt(v,10)});
+
+$("topic-gen").addEventListener("click",function(){
+  var topic=$("topic-input").value.trim();
+  var key=bankFor(topic);
+  if(!key){
+    if(topic){toast("ما لقينا بنك أسئلة لهالموضوع بعد — جرّب أحد المواضيع الجاهزة أو الصق أسئلتك");}
+    else{toast("اكتب الموضوع أو اختر واحداً من الأزرار");}
+    return;
+  }
+  /* Age picks from the bank: youngest get the opening (easiest)
+     questions, oldest the closing ones, middle a shuffled mix. */
+  var bank=JSON.parse(JSON.stringify(BANK[key]));
+  var pool=genOpts.age==="4-6"?bank:
+           genOpts.age==="10+"?bank.slice().reverse():shuffled(bank);
+  var picked=pool.slice(0,genOpts.count);
+  var supplemented=0;
+  if(picked.length<genOpts.count){
+    var others=[];
+    Object.keys(BANK).forEach(function(k){
+      if(k!==key)others=others.concat(JSON.parse(JSON.stringify(BANK[k])));
+    });
+    var extra=shuffled(others).slice(0,genOpts.count-picked.length);
+    supplemented=extra.length;
+    picked=picked.concat(extra);
+  }
+  questions=picked.map(function(it){return trimOptions(it,genOpts.opts)});
+  if(!$("t-subject").value.trim()){$("t-subject").value=key;refreshIdentity()}
+  renderQuestions();
+  toast("جهّزنا "+questions.length+" سؤالاً عن «"+key+"» بـ"+genOpts.opts+" إجابات لكل سؤال"+
+    (supplemented?"، وأكملنا "+supplemented+" من بقية المواضيع لأن بنك الموضوع أصغر":"")+
+    " — راجعها وعدّل ما تشاء");
+});
+
+/* paste: any number of questions, 2-6 answers each, two formats:
+   A) question | correct | wrong, wrong, wrong
+   B) question | opt | opt | ... | correctNumber   (or *correct) */
+function parsePaste(text){
+  var lines=String(text||"").split("\n").map(function(l){return l.trim()}).filter(Boolean);
+  var parsed=[],bad=0,trimmed=0;
+  lines.forEach(function(line,li){
+    var parts=line.split("|").map(function(p){return p.trim()});
+    if(parts.length<3||!parts[0]){bad++;return}
+    var correct=-1,opts=[];
+    var last=parts[parts.length-1];
+    if(parts.length===3&&!/^[1-6]$/.test(last)){
+      /* format A: correct answer, then comma-separated wrong ones */
+      var wrongs=parts[2].split(/[،,]/).map(function(w){return w.trim().replace(/^\*/,"")}).filter(Boolean);
+      var right=parts[1].replace(/^\*/,"").trim();
+      if(!right||!wrongs.length){bad++;return}
+      opts=wrongs.slice();
+      correct=Math.min(li% (Math.min(opts.length+1,MAX_OPTS)),opts.length);
+      opts.splice(correct,0,right);
+    }else{
+      var body=parts.slice(1);
+      if(/^[1-6]$/.test(last)){correct=parseInt(last,10)-1;body=parts.slice(1,-1)}
+      body.forEach(function(o,i){
+        if(o.charAt(0)==="*"){correct=i;o=o.slice(1).trim()}
+        if(o)opts.push(o);
+      });
+      if(correct<0)correct=0; /* no marker: first answer is the correct one */
+    }
+    if(opts.length<MIN_OPTS||correct<0||correct>=opts.length){bad++;return}
+    if(opts.length>MAX_OPTS){
+      /* keep the correct answer plus the first wrong ones up to 6 */
+      var kept=[],newCorrect=-1;
+      opts.forEach(function(o,i){
+        if(i===correct){newCorrect=kept.length;kept.push(o)}
+        else if(kept.length<MAX_OPTS-(newCorrect<0?1:0))kept.push(o);
+      });
+      opts=kept;correct=newCorrect;trimmed++;
+    }
+    parsed.push({q:parts[0],options:opts,correct:correct});
+  });
+  return{questions:parsed,bad:bad,trimmed:trimmed};
+}
+$("paste-example").addEventListener("click",function(){
+  $("paste-input").value=
+    "ما لون السماء في يومٍ صافٍ؟ | أزرق | أخضر، أحمر\n"+
+    "أي حيوان يقول: نباح نباح؟ | الكلب | القطة، البطة، الأسد، الحصان\n"+
+    "كم عدد أيام الأسبوع؟ | خمسة | ستة | سبعة | ثمانية | 3";
+});
+$("paste-gen").addEventListener("click",function(){
+  var r=parsePaste($("paste-input").value);
+  if(!r.questions.length){toast("ما قدرنا نقرأ الأسئلة — تأكد من الصيغة: السؤال | الإجابة الصحيحة | الخيارات الخاطئة بفاصلة");return}
+  questions=r.questions;renderQuestions();
+  toast("أضفنا "+r.questions.length+" سؤالاً"+
+    (r.bad?" وتجاوزنا "+r.bad+" سطراً غير مفهوم":"")+
+    (r.trimmed?"، وقصصنا إجابات "+r.trimmed+" سؤالاً إلى 6 كحد أقصى":""));
+});
+
+/* manual: 2-6 answers, add/remove freely */
+var manualCorrect=0;
+var manualOpts=["","","",""];
+function renderManual(focusLast){
+  var box=$("m-opts");box.innerHTML="";
+  manualOpts.forEach(function(val,i){
+    var row=document.createElement("div");row.className="opt-row";
+    var pick=document.createElement("button");
+    pick.className="correct-pick"+(i===manualCorrect?" on":"");pick.textContent="✓";pick.type="button";
+    pick.setAttribute("aria-label","هذا هو الجواب الصحيح");
+    pick.addEventListener("click",function(){manualCorrect=i;renderManual()});
+    var inp=document.createElement("input");inp.type="text";inp.value=val;
+    inp.placeholder="الإجابة "+(i+1);
+    inp.setAttribute("aria-label","الإجابة "+(i+1));
+    inp.addEventListener("input",function(){manualOpts[i]=inp.value});
+    var odel=document.createElement("button");odel.className="opt-del";odel.textContent="✕";odel.type="button";
+    odel.setAttribute("aria-label","حذف الإجابة "+(i+1));
+    odel.disabled=manualOpts.length<=MIN_OPTS;
+    odel.addEventListener("click",function(){
+      if(manualOpts.length<=MIN_OPTS)return;
+      manualOpts.splice(i,1);
+      if(manualCorrect===i)manualCorrect=0;
+      else if(manualCorrect>i)manualCorrect--;
+      renderManual();
+    });
+    row.appendChild(pick);row.appendChild(inp);row.appendChild(odel);box.appendChild(row);
+  });
+  $("m-add-opt").disabled=manualOpts.length>=MAX_OPTS;
+  $("m-opts-note").textContent=manualOpts.length+" إجابات"+
+    (manualOpts.length>=MAX_OPTS?" (الحد الأقصى 6)":manualOpts.length<=MIN_OPTS?" (الحد الأدنى إجابتان)":"");
+  if(focusLast){
+    var inputs=box.querySelectorAll("input");
+    if(inputs.length)inputs[inputs.length-1].focus();
+  }
+}
+renderManual();
+$("m-add-opt").addEventListener("click",function(){
+  if(manualOpts.length>=MAX_OPTS)return;
+  manualOpts.push("");renderManual(true);
+});
+$("manual-add").addEventListener("click",function(){
+  var q=$("m-q").value.trim();
+  var filled=manualOpts.map(function(o){return o.trim()});
+  if(!q||filled.filter(Boolean).length<2){toast("اكتب السؤال وإجابتين على الأقل");return}
+  if(!filled[manualCorrect]){toast("الجواب الصحيح المحدَّد فارغ — املأه أو اختر غيره");return}
+  /* drop empty answers, keeping the correct index aligned */
+  var opts=[],correct=0;
+  filled.forEach(function(o,i){
+    if(!o)return;
+    if(i===manualCorrect)correct=opts.length;
+    opts.push(o);
+  });
+  questions.push({q:q,options:opts,correct:correct});
+  $("m-q").value="";manualOpts=["","","",""];manualCorrect=0;renderManual();
+  renderQuestions();toast("أُضيف السؤال بـ"+opts.length+" إجابات! صار عندك "+questions.length+" سؤالاً");
+});
+$("add-blank-q").addEventListener("click",function(){
+  questions.push({q:"",options:["","","",""],correct:0});
+  renderQuestions();
+  var cards=$("q-list").querySelectorAll(".qcard");
+  var last=cards[cards.length-1];
+  if(last){last.scrollIntoView({behavior:"smooth",block:"center"});
+    var qt=last.querySelector(".qtext");if(qt)qt.focus()}
+});
+
+/* demo */
+$("demo-load").addEventListener("click",function(){
+  var letters=JSON.parse(JSON.stringify(BANK["الحروف العربية"]));
+  var animals=JSON.parse(JSON.stringify(BANK["الحيوانات"]));
+  var mixed=[];
+  for(var i=0;i<Math.max(letters.length,animals.length);i++){
+    if(letters[i])mixed.push(letters[i]);
+    if(animals[i])mixed.push(animals[i]);
+  }
+  questions=mixed.slice(0,genOpts.demoCount);
+  if(!$("t-subject").value.trim()){$("t-subject").value="الحروف والحيوانات";refreshIdentity()}
+  renderQuestions();
+  toast("حُمّل الاختبار الجاهز: "+questions.length+" سؤالاً عن الحروف والحيوانات ⭐");
+});
+
+/* saved quizzes: export the current quiz as a file / text the teacher
+   keeps, and open it again later. Static page, so the copy lives with
+   the teacher rather than in browser storage. */
+function quizAsText(){
+  return questions.map(function(it){
+    return it.q+" | "+it.options.join(" | ")+" | "+(it.correct+1);
+  }).join("\n");
+}
+function currentQuizData(){
+  return{app:"اختبارات صفية بالرمز",version:1,
+    teacher:$("t-name").value.trim(),subject:$("t-subject").value.trim(),
+    questions:questions.map(function(it){
+      return{q:it.q,options:it.options.slice(),correct:it.correct}})};
+}
+$("save-quiz").addEventListener("click",function(){
+  if(!questions.length){toast("ما في أسئلة لحفظها بعد — جهّز الاختبار أولاً");return}
+  var name=($("t-subject").value.trim()||"اختبار-صفي").replace(/[\\/:*?"<>|]/g,"-");
+  var blob=new Blob([JSON.stringify(currentQuizData(),null,2)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("حُفظت نسخة من الاختبار ملفاً عندك 💾 افتحها من «فتح اختبار محفوظ» متى شئت");
+});
+$("copy-quiz").addEventListener("click",function(){
+  if(!questions.length){toast("ما في أسئلة لنسخها بعد — جهّز الاختبار أولاً");return}
+  var text=quizAsText();
+  function done(){toast("نُسخ الاختبار كنص 📋 الصقه في «لصق أسئلة» لاستعادته")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){
+      $("paste-input").value=text;toast("وضعنا النص في تبويب اللصق لتُنسخه بنفسك");
+    });
+  }else{$("paste-input").value=text;toast("وضعنا النص في تبويب اللصق لتُنسخه بنفسك")}
+});
+$("open-quiz-file").addEventListener("change",function(){
+  var file=this.files&&this.files[0];this.value="";
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var text=String(reader.result||"");
+    try{
+      var data=JSON.parse(text);
+      var qs=(data.questions||[]).filter(function(it){
+        return it&&it.q&&Array.isArray(it.options)&&
+          it.options.filter(function(o){return String(o).trim()}).length>=MIN_OPTS&&
+          it.correct>=0&&it.correct<it.options.length;
+      }).map(function(it){
+        return{q:String(it.q),
+          options:it.options.slice(0,MAX_OPTS).map(String),
+          correct:Math.min(it.correct,MAX_OPTS-1)};
+      });
+      if(!qs.length)throw new Error("empty");
+      questions=qs;
+      if(data.teacher)$("t-name").value=String(data.teacher);
+      if(data.subject)$("t-subject").value=String(data.subject);
+      refreshIdentity();renderQuestions();
+      toast("فُتح الاختبار المحفوظ: "+qs.length+" سؤالاً 📂 راجعه وابدأ متى شئت");
+    }catch(e){
+      var r=parsePaste(text);
+      if(r.questions.length){
+        questions=r.questions;renderQuestions();
+        toast("فُتح الاختبار من الملف: "+r.questions.length+" سؤالاً 📂");
+      }else{
+        toast("ما قدرنا نقرأ هذا الملف — تأكد أنه ملف اختبار محفوظ من هنا");
+      }
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* ================= teacher live: code page + PeerJS host =================
+   The code page opens immediately when the teacher starts, before (and
+   regardless of) the connection succeeding, so the code is always visible.
+   QR content: when this page is served over http(s) from a real host
+   (the exported public page), the QR encodes the full page URL with
+   ?code=NNNNNN, so a student scanning it with the camera opens the test
+   directly and auto-joins — no download, no typing. Only when there is
+   no usable public URL (file://, a local dev host, or the internal app
+   shell iframe, whose address opens nowhere for a student) does the QR
+   fall back to the bare 6-digit code for manual entry. A bare number on
+   a hosted page is what made phones Google the code instead of joining. */
+function joinUrlFor(code,loc,embedded){
+  loc=loc||window.location;
+  if(embedded===undefined){
+    try{embedded=(window.self!==window.top)}catch(e){embedded=true}
+  }
+  if(embedded)return null;
+  if(loc.protocol!=="http:"&&loc.protocol!=="https:")return null;
+  var host=String(loc.hostname||"").toLowerCase();
+  if(!host)return null;
+  if(host==="localhost"||host.slice(-10)===".localhost"||
+     host==="127.0.0.1"||host==="::1"||host.slice(-6)===".local")return null;
+  var path=loc.pathname||"/";
+  if(path.indexOf("/spaces/v2/")!==-1||path.indexOf("/ts-spaces/")!==-1)return null;
+  /* Origin + path only: drop any other query/hash so nothing but the
+     join code travels in the QR. */
+  return loc.origin+path+"?code="+encodeURIComponent(code);
+}
+function qrTextFor(code){
+  return joinUrlFor(code)||String(code);
+}
+function peerIdFor(code){return "quiz-abdulsattar-"+code}
+function randomCode(){return String(Math.floor(100000+Math.random()*900000))}
+var hostSession=0;
+
+function loadScriptOnce(src,done){
+  var s=document.createElement("script");
+  s.src=src;
+  s.onload=function(){done(true)};
+  s.onerror=function(){done(false)};
+  document.head.appendChild(s);
+}
+function ensurePeer(done){
+  if(typeof Peer!=="undefined"){done(true);return}
+  loadScriptOnce("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js",function(){
+    done(typeof Peer!=="undefined");
+  });
+}
+function ensureQR(done){
+  if(typeof QRCode!=="undefined"){done(true);return}
+  loadScriptOnce("https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js",function(){
+    done(typeof QRCode!=="undefined");
+  });
+}
+
+function setLiveStatus(kind,msg){
+  var el=$("live-status");
+  el.className="live-status "+kind;
+  el.textContent=msg;
+  $("retry-host").classList.toggle("hidden",kind!=="failed");
+}
+
+function drawQR(){
+  var box=$("qr-box");
+  box.innerHTML="";
+  var joinUrl=joinUrlFor(teacher.code);
+  var qrText=joinUrl||teacher.code;
+  if(joinUrl){
+    box.setAttribute("data-join-url",joinUrl);
+    box.setAttribute("data-qr-mode","url");
+    box.setAttribute("aria-label","كود QR يفتح الاختبار مباشرة عند التلميذ");
+    $("qr-hint").textContent="يصوّر التلميذ الكود بكاميرا جهازه فيفتح الاختبار عنده مباشرة ويدخل فيه، أو يكتب الرمز في صفحة الطالب";
+  }else{
+    box.removeAttribute("data-join-url");
+    box.setAttribute("data-qr-mode","code");
+    box.setAttribute("aria-label","كود QR يحمل رمز الاختبار");
+    $("qr-hint").textContent="يصوّر التلميذ الكود ليرى الرمز، أو يكتبه في صفحة الطالب";
+  }
+  if(typeof QRCode!=="undefined"){
+    try{
+      new QRCode(box,{text:qrText,width:252,height:252,correctLevel:QRCode.CorrectLevel.M});
+      return;
+    }catch(e){box.innerHTML=""}
+  }
+  /* QR library unavailable: the code itself stays big and readable here,
+     and we retry loading the library once to draw the real QR. */
+  box.innerHTML='<div class="qr-fallback">'+esc(teacher.code)+"</div>";
+  ensureQR(function(ok){if(ok&&teacher.code)drawQR()});
+}
+
+function showCodePage(){
+  show("screen-live");
+  $("live-identity").textContent=identityText($("t-name").value.trim(),$("t-subject").value.trim());
+  $("live-code").textContent=teacher.code;
+  drawQR();
+  renderResults();
+}
+
+$("start-quiz").addEventListener("click",function(){
+  /* drop empty answers (keeping the correct index aligned) and any
+     question left with fewer than two answers or no correct answer */
+  var clean=[];
+  questions.forEach(function(it){
+    if(!it.q.trim())return;
+    var opts=[],correct=-1;
+    it.options.forEach(function(o,i){
+      if(!String(o).trim())return;
+      if(i===it.correct)correct=opts.length;
+      opts.push(String(o).trim());
+    });
+    if(opts.length>=MIN_OPTS&&correct>=0)
+      clean.push({q:it.q.trim(),options:opts.slice(0,MAX_OPTS),correct:Math.min(correct,MAX_OPTS-1)});
+  });
+  if(!clean.length){
+    var err=$("start-err");
+    err.textContent="لسّا ما في أسئلة جاهزة — جهّز سؤالاً واحداً على الأقل بإجابتين وجواب صحيح محدَّد، وبعدها افتح صفحة الكود.";
+    err.classList.remove("hidden");
+    err.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  $("start-err").classList.add("hidden");
+  questions=clean;renderQuestions();
+  hostSession++;
+  teacher.code=randomCode();
+  teacher.students={};teacher.order=[];
+  if(teacher.peer){try{teacher.peer.destroy()}catch(e){}teacher.peer=null}
+  showCodePage();
+  setLiveStatus("waiting","عم نجهّز الاتصال… الرمز جاهز فوق، وسيصير فعّالاً بعد لحظات.");
+  connectHost(0,hostSession);
+});
+
+function connectHost(attempt,session){
+  ensurePeer(function(ok){
+    if(session!==hostSession)return;
+    if(!ok){
+      setLiveStatus("failed","صفحة الكود ظاهرة والرمز محفوظ، بس تعذّر تحميل خدمة الاتصال. تأكد من الإنترنت واضغط إعادة المحاولة — الرمز نفسه لن يتغيّر.");
+      return;
+    }
+    startHosting(attempt,session);
+  });
+}
+
+function startHosting(attempt,session){
+  var code=teacher.code;
+  var peer;
+  try{peer=new Peer(peerIdFor(code),{debug:0})}
+  catch(e){
+    setLiveStatus("failed","تعذّر بدء الاتصال. تأكد من الإنترنت واضغط إعادة المحاولة — الرمز نفسه لن يتغيّر.");
+    return;
+  }
+  teacher.peer=peer;
+  var opened=false;
+  peer.on("open",function(){
+    if(session!==hostSession)return;
+    opened=true;
+    setLiveStatus("ready","✅ الكود جاهز وفعّال — بانتظار دخول التلاميذ. خَلِّ صفحة الكود مفتوحة طوال الاختبار.");
+  });
+  peer.on("connection",function(conn){handleStudentConn(conn)});
+  peer.on("error",function(err){
+    if(session!==hostSession)return;
+    if(!opened&&err.type==="unavailable-id"&&attempt<8){
+      try{peer.destroy()}catch(e){}
+      teacher.code=randomCode();
+      showCodePage();
+      setLiveStatus("waiting","كان الرمز مستعملاً، فبدّلناه برمز جديد ظاهر فوق. عم نجهّز الاتصال…");
+      startHosting(attempt+1,session);
+      return;
+    }
+    if(!opened){
+      setLiveStatus("failed","صفحة الكود ظاهرة والرمز محفوظ، بس الاتصال ما اكتمل ("+err.type+"). تأكد من الإنترنت واضغط إعادة المحاولة — الرمز نفسه لن يتغيّر.");
+    }
+  });
+}
+
+$("retry-host").addEventListener("click",function(){
+  hostSession++;
+  if(teacher.peer){try{teacher.peer.destroy()}catch(e){}teacher.peer=null}
+  setLiveStatus("waiting","عم نعيد محاولة الاتصال بالرمز نفسه "+teacher.code+" …");
+  connectHost(0,hostSession);
+});
+
+function handleStudentConn(conn){
+  var sid=conn.peer;
+  conn.on("open",function(){
+    teacher.students[sid]={animal:null,answers:{},finished:false,score:0,conn:conn};
+    if(teacher.order.indexOf(sid)<0)teacher.order.push(sid);
+    conn.send({type:"quiz",
+      teacher:$("t-name").value.trim()||"المعلّم",
+      subject:$("t-subject").value.trim()||"اختبار صفّي",
+      questions:questions.map(function(it){return{q:it.q,options:it.options}})});
+    renderResults();
+  });
+  conn.on("data",function(msg){
+    var st=teacher.students[sid];if(!st||!msg)return;
+    if(msg.type==="animal"){st.animal=msg.animal}
+    else if(msg.type==="answer"){
+      var qi=msg.q,choice=msg.choice;
+      if(questions[qi]&&st.answers[qi]===undefined){
+        var ok=choice===questions[qi].correct;
+        st.answers[qi]={choice:choice,ok:ok};
+        if(ok)st.score++;
+        conn.send({type:"feedback",q:qi,correct:ok,correctIndex:questions[qi].correct});
+      }
+    }
+    else if(msg.type==="done"){st.finished=true}
+    renderResults();
+  });
+  conn.on("close",function(){renderResults()});
+}
+
+function renderResults(){
+  var ids=teacher.order.filter(function(id){return teacher.students[id]});
+  var joined=ids.length;
+  var done=ids.filter(function(id){return teacher.students[id].finished}).length;
+  var totalAnswers=0;
+  ids.forEach(function(id){totalAnswers+=Object.keys(teacher.students[id].answers).length});
+  $("stat-joined").textContent=joined;
+  $("stat-done").textContent=done;
+  $("stat-answers").textContent=totalAnswers;
+  $("no-students").classList.toggle("hidden",joined>0);
+  var chips=$("student-chips");chips.innerHTML="";
+  ids.forEach(function(id){
+    var st=teacher.students[id];
+    var answered=Object.keys(st.answers).length;
+    var c=document.createElement("span");
+    c.className="stu"+(st.finished?" done":"");
+    c.textContent=(st.animal||"🐾")+" "+answered+"/"+questions.length+(st.finished?" ✓ ⭐"+st.score:"");
+    chips.appendChild(c);
+  });
+  var perQ=questions.map(function(it,qi){
+    var ok=0,bad=0;
+    ids.forEach(function(id){
+      var a=teacher.students[id].answers[qi];
+      if(a){if(a.ok)ok++;else bad++}
+    });
+    return{ok:ok,bad:bad};
+  });
+  var maxBad=0;perQ.forEach(function(p){if(p.bad>maxBad)maxBad=p.bad});
+  var list=$("results-list");list.innerHTML="";
+  questions.forEach(function(it,qi){
+    var p=perQ[qi],tot=p.ok+p.bad;
+    var hot=maxBad>0&&p.bad===maxBad;
+    var div=document.createElement("div");div.className="res-q"+(hot?" hot":"");
+    var okPct=tot?Math.round(p.ok/tot*100):0;
+    div.innerHTML='<span class="rq">'+(qi+1)+". "+esc(it.q)+"</span>"+
+      (hot?'<span class="hot-badge">🔁 يحتاج إعادة شرح</span>':"")+
+      '<div class="bar"><div class="ok" style="width:'+okPct+'%"></div>'+
+      '<div class="bad" style="width:'+(tot?100-okPct:0)+'%"></div></div>'+
+      '<div class="bar-lbls"><span class="ok-t">✓ صح: '+p.ok+'</span>'+
+      '<span>'+(tot?tot+" جواب":"بانتظار الأجوبة")+'</span>'+
+      '<span class="bad-t">✕ خطأ: '+p.bad+"</span></div>";
+    list.appendChild(div);
+  });
+}
+
+$("end-quiz").addEventListener("click",function(){
+  hostSession++;
+  if(teacher.peer){try{teacher.peer.destroy()}catch(e){}teacher.peer=null}
+  show("screen-teacher");
+  toast("انتهى الاختبار. يمكنك تعديل الأسئلة والبدء من جديد برمز جديد.");
+});
+
+/* ================= student ================= */
+var student={peer:null,conn:null,quiz:null,idx:0,score:0,animal:"🦁",answered:false,code:""};
+
+function joinQuiz(code){
+  code=String(code||"").replace(/\D/g,"");
+  if(code.length!==6){toast("الرمز ستة أرقام — تأكد منه");return}
+  student.code=code;student.idx=0;student.score=0;student.quiz=null;
+  show("screen-animal");
+  $("connecting").classList.remove("hidden");
+  $("pick-animal").classList.add("hidden");
+  $("connect-err").innerHTML="";
+  document.querySelector("#connecting .spinner").classList.remove("hidden");
+  $("connecting-sub").textContent="عم نوصّلك باختبار الرمز "+code+" … لحظة صغيرة يا بطل ⏳";
+  if(typeof Peer==="undefined"){
+    ensurePeer(function(ok){
+      if(student.code!==code)return;
+      if(ok){joinQuiz(code)}
+      else{showConnectError("تعذّر تحميل خدمة الاتصال. تأكد أن جهازك متصل بالإنترنت ثم حاول مجدداً.")}
+    });
+    return;
+  }
+  if(student.peer){try{student.peer.destroy()}catch(e){}}
+  var peer=new Peer({debug:0});
+  student.peer=peer;
+  var settled=false;
+  var timeout=setTimeout(function(){
+    if(!settled){settled=true;
+      showConnectError("ما لقينا الاختبار 😕 تأكد أن المعلّم فاتح صفحة الاختبار وعارض الكود، وأن الرمز صحيح، ثم حاول مجدداً.");}
+  },15000);
+  peer.on("open",function(){
+    var conn=peer.connect(peerIdFor(code),{reliable:true});
+    student.conn=conn;
+    conn.on("data",function(msg){
+      if(!msg)return;
+      if(msg.type==="quiz"&&!settled){
+        settled=true;clearTimeout(timeout);
+        student.quiz=msg;
+        $("student-identity").textContent=identityText(msg.teacher,msg.subject);
+        $("connecting").classList.add("hidden");
+        $("pick-animal").classList.remove("hidden");
+      }
+      else if(msg.type==="feedback"){onFeedback(msg)}
+    });
+    conn.on("error",function(){
+      if(!settled){settled=true;clearTimeout(timeout);
+        showConnectError("انقطع الاتصال بالاختبار. تأكد من الإنترنت وحاول مجدداً.");}
+    });
+    conn.on("close",function(){
+      if(student.quiz&&student.idx<student.quiz.questions.length&&$("screen-quiz")&&!$("screen-quiz").classList.contains("hidden")){
+        toast("انقطع الاتصال بالمعلّم — أكمل، وستظهر نتيجتك عندك");
+      }
+    });
+  });
+  peer.on("error",function(err){
+    if(settled)return;
+    settled=true;clearTimeout(timeout);
+    if(err.type==="peer-unavailable"){
+      showConnectError("ما لقينا اختباراً بهذا الرمز 😕 يمكن المعلّم لسّا ما بدأ، أو الرمز غلط. تأكد من الرمز وحاول مجدداً.");
+    }else{
+      showConnectError("تعذّر الاتصال ("+err.type+"). تأكد من الإنترنت وحاول مجدداً.");
+    }
+  });
+}
+function showConnectError(msg){
+  $("connecting").classList.remove("hidden");
+  $("pick-animal").classList.add("hidden");
+  document.querySelector("#connecting .spinner").classList.add("hidden");
+  $("connect-err").innerHTML='<div class="err-box">'+esc(msg)+
+    '<div class="mt"><button class="btn btn-blue" id="retry-join">حاول مجدداً 🔄</button> '+
+    '<button class="btn btn-ghost" id="back-join">إدخال رمز آخر</button></div></div>';
+  $("retry-join").addEventListener("click",function(){
+    document.querySelector("#connecting .spinner").classList.remove("hidden");
+    joinQuiz(student.code);
+  });
+  $("back-join").addEventListener("click",function(){
+    document.querySelector("#connecting .spinner").classList.remove("hidden");
+    show("screen-join");
+  });
+}
+
+/* animal picker */
+(function buildAnimals(){
+  var box=$("animals");
+  ANIMALS.forEach(function(pair){
+    var b=document.createElement("button");b.className="animal";
+    b.innerHTML='<span class="face">'+pair[0]+'</span><span class="nm">'+pair[1]+"</span>";
+    b.addEventListener("click",function(){
+      student.animal=pair[0];
+      box.querySelectorAll(".animal").forEach(function(x){x.classList.remove("on")});
+      b.classList.add("on");
+      if(student.conn&&student.conn.open)student.conn.send({type:"animal",animal:pair[0]});
+      setTimeout(startStudentQuiz,350);
+    });
+    box.appendChild(b);
+  });
+})();
+
+function startStudentQuiz(){
+  student.idx=0;student.score=0;
+  $("quiz-identity").textContent=student.animal+"  "+identityText(student.quiz.teacher,student.quiz.subject);
+  show("screen-quiz");
+  renderStudentQuestion();
+}
+function renderStudentQuestion(){
+  var qs=student.quiz.questions,qi=student.idx;
+  student.answered=false;
+  $("q-progress-txt").textContent="السؤال "+(qi+1)+" من "+qs.length+"  "+student.animal;
+  $("q-progress-bar").style.width=Math.round(qi/qs.length*100)+"%";
+  $("quiz-q").textContent=qs[qi].q;
+  $("feedback").textContent="";$("feedback").className="feedback";
+  $("next-q").classList.add("hidden");
+  $("next-q").textContent=(qi===qs.length-1)?"شوف نتيجتك 🏁":"السؤال التالي ←";
+  var box=$("answers");box.innerHTML="";
+  qs[qi].options.forEach(function(opt,oi){
+    if(!String(opt).trim())return;
+    var b=document.createElement("button");
+    b.className="ans a"+(oi%6);b.textContent=opt;
+    b.addEventListener("click",function(){answerQuestion(oi,b)});
+    box.appendChild(b);
+  });
+}
+function answerQuestion(choice,btn){
+  if(student.answered)return;
+  student.answered=true;student.chosen=choice;
+  var btns=$("answers").querySelectorAll(".ans");
+  btns.forEach(function(b){b.disabled=true});
+  btn.style.outline="5px solid #173a5e";btn.style.outlineOffset="2px";
+  if(student.conn&&student.conn.open){
+    student.conn.send({type:"answer",q:student.idx,choice:choice});
+    /* safety: if no feedback in 4s, let the child continue */
+    setTimeout(function(){
+      if(student.answered&&$("next-q").classList.contains("hidden")&&
+         !$("screen-quiz").classList.contains("hidden")){
+        $("feedback").textContent="وصل جوابك! 🌟";$("feedback").className="feedback good";
+        $("next-q").classList.remove("hidden");
+      }
+    },4000);
+  }else{
+    $("feedback").textContent="وصل جوابك! 🌟";$("feedback").className="feedback good";
+    $("next-q").classList.remove("hidden");
+  }
+}
+function onFeedback(msg){
+  if(msg.q!==student.idx)return;
+  var btns=$("answers").querySelectorAll(".ans");
+  var opts=student.quiz.questions[student.idx].options;
+  var visible=[];opts.forEach(function(o,i){if(String(o).trim())visible.push(i)});
+  btns.forEach(function(b,i){
+    var oi=visible[i];
+    b.style.outline="";
+    if(oi===msg.correctIndex)b.classList.add("right");
+    else if(oi===student.chosen)b.classList.add("wrong");
+  });
+  if(msg.correct){
+    student.score++;
+    $("feedback").textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+    $("feedback").className="feedback good";
+  }else{
+    $("feedback").textContent=TRYAGAIN[Math.floor(Math.random()*TRYAGAIN.length)]+
+      " الجواب الصحيح مظلَّل بالأخضر.";
+    $("feedback").className="feedback try";
+  }
+  $("q-progress-bar").style.width=Math.round((student.idx+1)/student.quiz.questions.length*100)+"%";
+  $("next-q").classList.remove("hidden");
+}
+$("next-q").addEventListener("click",function(){
+  student.idx++;
+  if(student.idx>=student.quiz.questions.length){finishStudentQuiz()}
+  else renderStudentQuestion();
+});
+function finishStudentQuiz(){
+  if(student.conn&&student.conn.open)student.conn.send({type:"done"});
+  var total=student.quiz.questions.length;
+  var ratio=total?student.score/total:0;
+  var stars=ratio>=0.8?3:(ratio>=0.5?2:1);
+  $("done-animal").textContent=student.animal;
+  $("done-msg").textContent=ratio>=0.85?"مذهل! أنت نجم الصف 🌟":
+    ratio>=0.55?"أحسنت يا بطل! 🎉":"محاولة شجاعة يا بطل! 💪";
+  $("done-stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
+  $("done-detail").textContent="أجبت صح عن "+student.score+" من "+total+" أسئلة في «"+student.quiz.subject+"» مع "+student.quiz.teacher;
+  show("screen-done");
+}
+
+/* ================= navigation ================= */
+$("go-teacher").addEventListener("click",function(){show("screen-teacher")});
+$("go-student").addEventListener("click",function(){show("screen-join");setTimeout(function(){$("join-code").focus()},80)});
+document.querySelectorAll("[data-home]").forEach(function(b){
+  b.addEventListener("click",function(){show("screen-home")});
+});
+$("join-btn").addEventListener("click",function(){joinQuiz($("join-code").value)});
+$("join-code").addEventListener("keydown",function(e){if(e.key==="Enter")joinQuiz($("join-code").value)});
+$("join-code").addEventListener("input",function(){
+  this.value=this.value.replace(/\D/g,"").slice(0,6);
+});
+
+/* Home note tells the truth for this serving context: a hosted page's QR
+   opens the test on scan; inside the shell / a local file it only shows
+   the code to type. */
+if(!joinUrlFor("000000")){
+  $("home-qr-note").textContent="📷 صفحة الكود تعرض QR والرمز الرقمي معاً ليدخل التلاميذ بسهولة.";
+}
+
+/* ===== QR entry: ?code=XXXXXX opens the test directly ===== */
+var params=new URLSearchParams(location.search);
+var urlCode=(params.get("code")||"").replace(/\D/g,"");
+if(urlCode.length===6){
+  $("join-code").value=urlCode;
+  joinQuiz(urlCode);
+}
+renderQuestions();
+})();
+</script>
+</body>
+</html>
