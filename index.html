@@ -398,7 +398,8 @@
 
       <div id="tab-topic">
         <label class="fld" for="topic-input">شو عم تدرّس اليوم؟</label>
-        <input type="text" id="topic-input" placeholder="مثال: الحروف العربية، الحيوانات، الحساب…">
+        <input type="text" id="topic-input" placeholder="مثال: علوم، رياضيات، لغة عربية، تاريخ وجغرافيا…">
+        <p class="sel-lbl">📚 بنك معلومات جاهز — اختر مادة:</p>
         <div class="chips" id="topic-chips"></div>
         <p class="sel-lbl">عمر الأطفال</p>
         <div class="chips" id="age-chips">
@@ -423,7 +424,7 @@
           <button class="chip on" data-opts="4">4 إجابات</button>
         </div>
         <button class="btn btn-blue" id="topic-gen">جهّز الأسئلة ✨</button>
-        <p class="hint">العمر يضبط عدد الإجابات وصعوبة الاختيار من بنك الموضوع، وبإمكانك تغيير عدد الإجابات بنفسك. إذا طلبت أسئلة أكثر مما في بنك الموضوع نكمل من بقية المواضيع ونخبرك. وكل سؤال قابل للتعديل والحذف وإضافة إجابات أو حذفها (من إجابتين إلى 6) قبل البدء.</p>
+        <p class="hint">بنك معلومات مكتوب ومُراجَع مسبقاً: علوم، رياضيات، لغة عربية، تاريخ وجغرافيا، إسلامية وقيم، إضافة إلى الحروف والحيوانات والحساب والألوان والأشكال وEnglish. كل سؤال فيه خيارات خاطئة من نفس نوع الجواب الصحيح حتى تكون منطقية. العمر يضبط عدد الإجابات وصعوبة الاختيار، وبإمكانك تغيير عدد الإجابات بنفسك. إذا طلبت أسئلة أكثر مما في بنك المادة نكمل من بقية المواد ونخبرك. وكل سؤال قابل للتعديل والحذف وإضافة إجابات أو حذفها (من إجابتين إلى 6) قبل البدء.</p>
       </div>
 
       <div id="tab-text" class="hidden">
@@ -448,7 +449,7 @@
         </div>
         <button class="btn btn-blue" id="text-gen">استخرج الأسئلة آلياً ✨</button>
         <button class="btn btn-ghost" id="text-example">املأ بنص تجريبي لأجرّب</button>
-        <div class="extract-note">الاستخراج آلي من جمل النص وكلماته المفتاحية: أسئلة إكمال فراغ وأسئلة تعريف بالمصطلحات، وخيارات خاطئة من كلمات النص نفسه. راجع كل سؤال وجوابه الصحيح في بطاقات المراجعة تحت، وعدّل أو احذف ما لا يناسبك قبل البدء.</div>
+        <div class="extract-note" id="extract-note">كيف يختار الأسئلة؟ يرتّب جمل النص حسب أهميتها (التعريفات «هو/هي/يُسمى»، الأسباب «لأن/بسبب/لذلك»، الأعداد والتواريخ، العناوين والمصطلحات المتكررة)، ثم يبني أسئلة تعريف وسبب وعدد وإكمال فراغ على المصطلحات والأماكن والأشخاص فقط — لا على الأفعال والضمائر. الخيارات الخاطئة من نفس نوع الجواب الصحيح دائماً: العدد خياراته أعداد قريبة، والمكان أماكن أخرى، والشخص أشخاص، والمصطلح مصطلحات أخرى من النص. والسؤال الذي لا يجد خيارات منطقية يُحذف، فقد يخرج أقل من العدد المطلوب بدل أسئلة ضعيفة. راجع كل سؤال وجوابه الصحيح في بطاقات المراجعة تحت، وعدّل أو احذف ما لا يناسبك قبل البدء.</div>
       </div>
 
       <div id="tab-paste" class="hidden">
@@ -659,7 +660,11 @@ var BANK={
  Q("أي حرف له ثلاث نقاط من فوق؟","ش","س","ز","ر",0),
  Q("بأي حرف تبدأ كلمة «شمس»؟","س","ص","ش","ض",2),
  Q("أي حرف يشبه الصحن وله نقطة من فوق؟","ح","خ","ج","ع",1),
- Q("كم عدد حروف الأبجدية العربية؟","26","28","30","24",1)],
+ Q("كم عدد حروف الأبجدية العربية؟","26","28","30","24",1),
+ Q("أي حرف له نقطة واحدة من تحت؟","ن","ب","ت","ث",1),
+ Q("بأي حرف تبدأ كلمة «تفاح»؟","ث","ط","ت","د",2),
+ Q("أي حرف يأتي قبل حرف «ع» مباشرة؟","غ","ظ","ط","ض",1),
+ Q("ما الحرف الأخير في الأبجدية العربية؟","و","هـ","ي","ن",2)],
 "الحيوانات":[
  Q("ما أكبر حيوان يعيش على اليابسة؟","الزرافة","الفيل","الحصان","الأسد",1),
  Q("ماذا يأكل الأرنب؟","اللحم","السمك","الجزر","العسل",2),
@@ -668,7 +673,11 @@ var BANK={
  Q("ماذا نسمّي صغير البقرة؟","حمل","جرو","عجل","مهر",2),
  Q("أي حيوان يخزّن الماء في سنامه؟","الحصان","الجمل","البقرة","الحمار",1),
  Q("أين تعيش السمكة؟","في الشجرة","في الماء","في الرمل","في العش",1),
- Q("ما أسرع حيوان على اليابسة؟","الأسد","الغزال","الفهد","الحصان",2)],
+ Q("ما أسرع حيوان على اليابسة؟","الأسد","الغزال","الفهد","الحصان",2),
+ Q("أي حيوان يبيض ولا يلد؟","القطة","الدجاجة","البقرة","الفرس",1),
+ Q("ماذا نسمّي صوت الأسد؟","نباح","مواء","زئير","صهيل",2),
+ Q("أي حيوان له خرطوم طويل؟","الزرافة","الفيل","وحيد القرن","فرس النهر",1),
+ Q("كم جناحاً للنحلة؟","جناحان","أربعة أجنحة","ستة أجنحة","لا أجنحة لها",1)],
 "الحساب والأرقام":[
  Q("كم يساوي 2 + 3؟","4","5","6","3",1),
  Q("كم يساوي 7 − 4؟","2","3","4","5",1),
@@ -677,7 +686,11 @@ var BANK={
  Q("معك 6 تفاحات وأكلت واحدة، كم بقي؟","4","5","6","7",1),
  Q("أي رقم هو الأكبر؟","13","9","17","11",2),
  Q("كم يساوي 3 + 4 + 2؟","8","9","10","7",1),
- Q("عدّ بالاثنينات: 2، 4، 6، … ما التالي؟","7","8","9","10",1)],
+ Q("عدّ بالاثنينات: 2، 4، 6، … ما التالي؟","7","8","9","10",1),
+ Q("كم يساوي 12 − 5؟","6","7","8","5",1),
+ Q("ما الرقم الذي يأتي قبل 20 مباشرة؟","18","21","19","10",2),
+ Q("كم يساوي 4 + 4 + 4؟","10","11","12","14",2),
+ Q("أي رقم هو الأصغر؟","15","25","5","35",2)],
 "الألوان والأشكال":[
  Q("ما لون السماء في يوم صافٍ؟","أحمر","أزرق","أخضر","أسود",1),
  Q("إذا مزجنا الأزرق والأصفر نحصل على…","بنفسجي","برتقالي","أخضر","وردي",2),
@@ -686,16 +699,82 @@ var BANK={
  Q("ما لون الموز الناضج؟","أصفر","أحمر","بنفسجي","أبيض",0),
  Q("كم ضلعاً للمربع؟","ثلاثة","أربعة","خمسة","اثنان",1),
  Q("ما لون ورق الشجر؟","أزرق","أخضر","برتقالي","رمادي",1),
- Q("أي شكل يشبه عجلة السيارة؟","المثلث","المربع","الدائرة","النجمة",2)],
-"علوم بسيطة":[
+ Q("أي شكل يشبه عجلة السيارة؟","المثلث","المربع","الدائرة","النجمة",2),
+ Q("إذا مزجنا الأحمر والأبيض نحصل على…","وردي","رمادي","برتقالي","بنفسجي",0),
+ Q("كم ضلعاً للمستطيل؟","ثلاثة","أربعة","خمسة","ستة",1),
+ Q("ما لون الثلج؟","أبيض","أصفر","أزرق","وردي",0),
+ Q("أي شكل له خمسة أضلاع؟","المربع","المثلث","المخمّس","الدائرة",2)],
+"علوم":[
  Q("ما الذي نحتاجه لنشرب ونعيش؟","الماء","الرمل","الحجر","الحديد",0),
  Q("من أين يأتي ضوء النهار؟","القمر","الشمس","النجوم","المصباح",1),
  Q("ماذا تحتاج النبتة لتنمو؟","الظلام","الماء والشمس","الثلج","الرمل",1),
  Q("في أي فصل تتساقط أوراق الشجر؟","الربيع","الصيف","الخريف","الشتاء",2),
- Q("كم يوماً في الأسبوع؟","خمسة","ستة","سبعة","ثمانية",2),
  Q("ماذا نسمّي الماء المتجمّد؟","بخار","ثلج","مطر","ندى",1),
  Q("أي حاسة نستخدمها للشم؟","العين","الأذن","الأنف","اللسان",2),
- Q("كم شهراً في السنة؟","10","11","12","13",2)],
+ Q("أي غاز نتنفسه من الهواء لنعيش؟","الأكسجين","ثاني أكسيد الكربون","الهيدروجين","النيتروجين",0),
+ Q("ما أقرب كوكب إلى الشمس؟","الزهرة","الأرض","عطارد","المريخ",2),
+ Q("ماذا يحدث للماء عندما يغلي؟","يتجمد","يتحول إلى بخار","يصبح ثلجاً","يختفي نهائياً",1),
+ Q("أي مادة يجذبها المغناطيس؟","الخشب","البلاستيك","الحديد","الورق",2),
+ Q("ما سبب تعاقب الليل والنهار؟","دوران الأرض حول محورها","دوران القمر حول الأرض","حركة الشمس حول الأرض","تغيّر الفصول",0),
+ Q("بأي وحدة نقيس درجة الحرارة؟","المتر","الكيلوغرام","الدرجة المئوية","اللتر",2)],
+"رياضيات":[
+ Q("كم يساوي 6 + 7؟","12","13","14","11",1),
+ Q("كم يساوي 15 − 8؟","6","7","8","9",1),
+ Q("كم يساوي 4 × 3؟","7","12","14","16",1),
+ Q("كم يساوي 20 ÷ 5؟","3","4","5","6",1),
+ Q("ما نصف العدد 18؟","8","9","10","6",1),
+ Q("أي عدد هو الأكبر؟","99","101","89","100",1),
+ Q("كم يساوي 25 + 25؟","45","50","55","40",1),
+ Q("ما محيط مربع طول ضلعه 5 سم؟","10 سم","15 سم","20 سم","25 سم",2),
+ Q("أي عدد من هذه الأعداد أولي؟","9","15","7","21",2),
+ Q("كم يساوي 3 × 3 × 3؟","9","18","27","12",2),
+ Q("كم درجة قياس الزاوية القائمة؟","45 درجة","90 درجة","180 درجة","60 درجة",1),
+ Q("كم يساوي ربع العدد 80؟","10","15","20","25",2)],
+"لغة عربية":[
+ Q("ما ضد كلمة «واسع»؟","كبير","ضيّق","طويل","عالٍ",1),
+ Q("ما جمع كلمة «كتاب»؟","كاتبون","كتب","مكتبات","كتّاب",1),
+ Q("في جملة «كتبَ الطالبُ الدرسَ»، ما الفاعل؟","الدرسَ","كتبَ","الطالبُ","لا فاعل فيها",2),
+ Q("في جملة «كتبَ الطالبُ الدرسَ»، ما المفعول به؟","الطالبُ","الدرسَ","كتبَ","لا مفعول فيها",1),
+ Q("في جملة «العلمُ نافعٌ»، ما المبتدأ؟","نافعٌ","العلمُ","لا مبتدأ فيها","العلمُ نافعٌ معاً",1),
+ Q("في جملة «العلمُ نافعٌ»، ما الخبر؟","العلمُ","نافعٌ","لا خبر فيها","نافعٌ العلمُ",1),
+ Q("أي كلمة من هذه الكلمات فعل ماضٍ؟","يكتب","كتبَ","اكتبْ","كاتب",1),
+ Q("أي كلمة من هذه الكلمات حرف جر؟","في","هو","الذي","لكن",0),
+ Q("ما مرادف كلمة «سريع»؟","بطيء","عاجل","ثقيل","بعيد",1),
+ Q("ما علامة رفع الفاعل في «نجحَ المجتهدُ»؟","الفتحة","الكسرة","الضمة","السكون",2),
+ Q("أي كلمة تنتهي بتاء مربوطة؟","بيت","مدرسة","كتاب","باب",1),
+ Q("أي كلمة تنتهي بتاء مفتوحة؟","شجرة","سيارة","بنت","حديقة",2),
+ Q("أي كلمة همزتها همزة قطع؟","ابن","اسم","أحمد","امرأة",2),
+ Q("أي كلمة تنتهي بألف مقصورة؟","هدى","عصا","بابا","ماء",0),
+ Q("أي كلمة همزتها مكتوبة على نبرة؟","رأس","مؤمن","سائل","سؤال",2),
+ Q("ما علامة تنوين الفتح في كلمة «كتاباً»؟","فتحتان على آخر الكلمة","ضمتان على آخر الكلمة","كسرتان تحت آخر الكلمة","شدة فوق آخر الكلمة",0),
+ Q("ماذا تفعل «كان» بالجملة الاسمية؟","ترفع المبتدأ وتنصب الخبر","تنصب المبتدأ وترفع الخبر","تجزم الفعل","لا تغيّر شيئاً",0),
+ Q("أي كلمة همزتها همزة وصل؟","أحمد","إيمان","ابن","أُسامة",2)],
+"تاريخ وجغرافيا":[
+ Q("ما عاصمة سوريا؟","حلب","دمشق","حمص","اللاذقية",1),
+ Q("ما عاصمة مصر؟","الإسكندرية","الجيزة","القاهرة","الأقصر",2),
+ Q("ما أكبر قارة في العالم؟","أفريقيا","أوروبا","آسيا","أمريكا الشمالية",2),
+ Q("ما أكبر محيط في العالم؟","الأطلسي","الهندي","الهادئ","المتجمد الشمالي",2),
+ Q("أي نهر يمرّ في مصر ويصب في البحر المتوسط؟","الفرات","النيل","دجلة","الأردن",1),
+ Q("من أول الخلفاء الراشدين؟","عمر بن الخطاب","أبو بكر الصديق","عثمان بن عفان","علي بن أبي طالب",1),
+ Q("من القائد الذي انتصر في معركة حطين؟","خالد بن الوليد","طارق بن زياد","صلاح الدين الأيوبي","عمرو بن العاص",2),
+ Q("من القائد الذي فتح الأندلس؟","طارق بن زياد","عقبة بن نافع","سعد بن أبي وقاص","معاوية بن أبي سفيان",0),
+ Q("من أسّس الدولة الأموية؟","عبد الملك بن مروان","معاوية بن أبي سفيان","الوليد بن عبد الملك","عمر بن عبد العزيز",1),
+ Q("من بنى مدينة بغداد وجعلها عاصمة؟","هارون الرشيد","أبو جعفر المنصور","المأمون","المعتصم",1),
+ Q("ما عاصمة الأندلس في عصرها الذهبي؟","غرناطة","إشبيلية","قرطبة","طليطلة",2),
+ Q("ماذا يقسم خط الاستواء الكرة الأرضية إلى؟","شرق وغرب","شمال وجنوب","يابسة وماء","قارات ومحيطات",1)],
+"إسلامية وقيم":[
+ Q("ما أول سورة في القرآن الكريم؟","الإخلاص","الفاتحة","البقرة","الناس",1),
+ Q("كم عدد أركان الإسلام؟","ثلاثة","أربعة","خمسة","ستة",2),
+ Q("في أي شهر يصوم المسلمون؟","شعبان","رمضان","شوال","محرم",1),
+ Q("ما قبلة المسلمين في الصلاة؟","المسجد النبوي","المسجد الأقصى","الكعبة المشرفة","قبة الصخرة",2),
+ Q("كم صلاة مفروضة في اليوم والليلة؟","ثلاث","أربع","خمس","ست",2),
+ Q("من أول الأنبياء؟","نوح عليه السلام","إبراهيم عليه السلام","آدم عليه السلام","موسى عليه السلام",2),
+ Q("من خاتم الأنبياء والمرسلين؟","عيسى عليه السلام","محمد ﷺ","إسماعيل عليه السلام","يوسف عليه السلام",1),
+ Q("بأي آية تبدأ سورة الإخلاص؟","قل أعوذ برب الفلق","قل هو الله أحد","الحمد لله رب العالمين","قل يا أيها الكافرون",1),
+ Q("ما عكس الكذب؟","الخيانة","الصدق","البخل","الغضب",1),
+ Q("ماذا نسمّي حفظ ما ائتمننا عليه الناس وردّه إليهم؟","الأمانة","الشجاعة","الصبر","الكرم",0),
+ Q("ما معنى برّ الوالدين؟","طاعتهما والإحسان إليهما","الابتعاد عنهما","مخالفتهما دائماً","نسيانهما",0),
+ Q("ماذا نسمّي المال الذي يخرجه المسلم للفقراء من ماله إذا بلغ النصاب؟","الصدقة التطوعية","الزكاة","الهدية","الدَّين",1)],
 "English للأطفال":[
  Q("ما معنى كلمة Cat؟","كلب","قطة","طائر","سمكة",1),
  Q("كيف نقول «أحمر» بالإنجليزية؟","Blue","Green","Red","Yellow",2),
@@ -704,12 +783,22 @@ var BANK={
  Q("ما معنى كلمة Dog؟","قطة","حصان","كلب","أرنب",2),
  Q("كيف نقول «واحد» بالإنجليزية؟","Two","One","Three","Ten",1),
  Q("ما معنى كلمة Sun؟","قمر","نجمة","شمس","غيمة",2),
- Q("كيف نقول «صباح الخير» بالإنجليزية؟","Good night","Good morning","Goodbye","Please",1)]
+ Q("كيف نقول «صباح الخير» بالإنجليزية؟","Good night","Good morning","Goodbye","Please",1),
+ Q("ما معنى كلمة Book؟","قلم","كتاب","باب","كرسي",1),
+ Q("كيف نقول «ماء» بالإنجليزية؟","Milk","Water","Juice","Tea",1),
+ Q("ما معنى كلمة Bird؟","سمكة","طائر","فراشة","نحلة",1),
+ Q("كيف نقول «أزرق» بالإنجليزية؟","Red","Blue","Black","White",1)]
 };
-var TOPIC_KEYS=[["حرف","الحروف العربية"],["عربي","الحروف العربية"],["حيوان","الحيوانات"],
+var TOPIC_KEYS=[["رياضيات","رياضيات"],["اللغة العربية","لغة عربية"],
+ ["لغة عربية","لغة عربية"],["العربية","لغة عربية"],["لغة","لغة عربية"],["نحو","لغة عربية"],
+ ["قواعد","لغة عربية"],["إملاء","لغة عربية"],["املاء","لغة عربية"],
+ ["تاريخ","تاريخ وجغرافيا"],["جغرافيا","تاريخ وجغرافيا"],
+ ["إسلام","إسلامية وقيم"],["اسلام","إسلامية وقيم"],["دين","إسلامية وقيم"],
+ ["قيم","إسلامية وقيم"],["قرآن","إسلامية وقيم"],
+ ["حرف","الحروف العربية"],["عربي","الحروف العربية"],["حيوان","الحيوانات"],
  ["حساب","الحساب والأرقام"],["رقم","الحساب والأرقام"],["أرقام","الحساب والأرقام"],["جمع","الحساب والأرقام"],
  ["لون","الألوان والأشكال"],["ألوان","الألوان والأشكال"],["شكل","الألوان والأشكال"],["أشكال","الألوان والأشكال"],
- ["علم","علوم بسيطة"],["علوم","علوم بسيطة"],["طبيعة","علوم بسيطة"],
+ ["علوم","علوم"],["علم","علوم"],["طبيعة","علوم"],
  ["english","English للأطفال"],["إنجليز","English للأطفال"],["انجليز","English للأطفال"]];
 function bankFor(topic){
   var t=(topic||"").toLowerCase();
@@ -992,17 +1081,68 @@ $("paste-gen").addEventListener("click",function(){
    terms in the same text. Everything lands in the review cards so the
    teacher checks and edits before starting. */
 /* TEXT-EXTRACT-START */
+/* Smarter extraction, in four steps:
+   1) Rank sentences by importance: definitions, causes, numbers/dates,
+      headings, repeated key terms, paragraph openings.
+   2) Build questions only from meaningful facts: definition questions,
+      cause questions (لماذا…؟), number/date questions, place/person
+      questions, and cloze on key terms (nouns/terms only — never
+      stopwords, verbs or pronouns).
+   3) Distractors always come from the same category as the correct
+      answer: numbers get nearby numbers, cities get other cities,
+      persons get persons, defined terms get other defined terms.
+   4) Quality filter: a question whose distractors are weak, duplicated,
+      near-synonyms of the answer, or already present in the stem is
+      dropped, so the result may be fewer than requested rather than
+      illogical. */
 var TEXT_STOP={};
-("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون تكون هذا هذه ذلك تلك الذي التي مع عند لدى بين بعد قبل فوق تحت ثم أو و يا أي كل بعض غير له لها به بها فيه فيها منه منها عليه عليها يتم تم قد لقد كما لكن بل حتى إذا عندما حيث لأن كي لكي سوف ليس ليست أصبح ظل أحد إحدى نفس ذات نحو ضمن خلال عبر أمام خلف دون أنا نحن أنت أنتم هم هن وهو وهي فهو فهي التي الذي اللواتي الذين ماذا متى أين كيف لماذا كم هل أما إما سواء لدى لديه لديها منهما فيهما عليهما إليه إليها عنه عنها بهما لهما كانوا يكونوا تكونوا ذو ذات أولى آخر أخرى أيّاً أيضاً فقط جداً كثيراً قليلاً دائماً أبداً غالباً أحياناً الآن اليوم غداً أمس هنا هناك هنالك فوق تحت يمين شمال داخل خارج لدى بينهما حول ضد لدى لدى فصل درس صفحة نشاط سؤال أسئلة مثال أمثلة ملاحظة تنبيه هدف أهداف مقدمة خاتمة")
+("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون تكون هذا هذه ذلك تلك الذي التي مع عند لدى بين بعد قبل فوق تحت ثم أو يا أي كل بعض غير له لها به بها فيه فيها منه منها عليه عليها يتم تم قد لقد كما لكن بل حتى إذا عندما حيث لأن كي لكي سوف ليس ليست أصبح ظل أحد إحدى نفس ذات نحو ضمن خلال عبر أمام خلف دون أنا نحن أنت أنتم هم هن وهو وهي فهو فهي اللواتي الذين ماذا متى أين كيف لماذا كم هل أما إما سواء لديه لديها منهما فيهما عليهما إليه إليها عنه عنها بهما لهما كانوا أيّاً أيضاً فقط جداً كثيراً قليلاً دائماً أبداً غالباً أحياناً الآن اليوم غداً أمس هنا هناك هنالك يمين شمال داخل خارج حول ضد لدى فصل درس صفحة نشاط سؤال أسئلة مثال أمثلة ملاحظة تنبيه هدف أهداف مقدمة خاتمة أولاً ثانياً ثالثاً رابعاً أخيراً لذلك لهذا بهذا بذلك منهما كثير قليل كبير صغير جديد قديم مهم مختلف آخر أخرى أول أولى ثانٍ ثانية قبل بعد عند لدى نحو قرب بعيد قريب أعلى أسفل أكثر أقل أشد بينما فيما مما عما كمن لما بما فما وما ولا فلا ألا إلا لولا لو ليت لعل عسى كأن لكنّ إنّ أنَّ ذو ذاتا ذوات صاحب أصحاب نحو حوالي تقريباً تماماً خاصة عموماً غالباً نادراً فعلاً حقاً طبعاً ربما قدّ لقدّ سوفّ سوفاً")
  .split(/\s+/).forEach(function(w){TEXT_STOP[w]=1});
+/* common verbs / verb-like words that must never become a cloze answer */
+var TEXT_VERBS={};
+("قال يقول قالت ذهب يذهب جاء يجيء أتى يأتي أخذ يأخذ جعل يجعل وضع يضع رأى يرى عرف يعرف علم يعلم وجد يجد بدأ يبدأ انتهى ينتهي صار يصير أصبح يصبح ظل يظل بات يبيت عاد يعود رجع يرجع خرج يخرج دخل يدخل وصل يصل قام يقوم جلس يجلس وقف يقف سار يسير مشى يمشي ركب يركب حمل يحمل نقل ينقل أرسل يرسل بعث يبعث فتح يفتح أغلق يغلق بنى يبني هدم يهدم قتل يقتل انتصر ينتصر انهزم ينهزم حكم يحكم ملك يملك أسس يؤسس أنشأ ينشئ كتب يكتب قرأ يقرأ درس يدرس تعلم يتعلم علّم يعلم شرح يشرح سأل يسأل أجاب يجيب أكل يأكل شرب يشرب نام ينام استيقظ يستيقظ لعب يلعب عمل يعمل صنع يصنع زرع يزرع حصد يحصد سقى يسقي نما ينمو كبر يكبر صغر يصغر زاد يزيد نقص ينقص ارتفع يرتفع انخفض ينخفض تغير يتغير تحول يتحول تجمع يتجمع تبخر يتبخر تكاثف يتكاثف هطل يهطل سقط يسقط نزل ينزل صعد يصعد طلع يطلع غاب يغيب ظهر يظهر اختفى يختفي ذاب يذوب تجمد يتجمد سال يسيل جرى يجري تدفق يتدفق امتص يمتص أطلق يطلق أنتج ينتج استخدم يستخدم احتاج يحتاج استطاع يستطيع قدر يقدر أراد يريد أحب يحب كره يكره ساعد يساعد حمى يحمي حافظ يحافظ غطى يغطي ملأ يملأ فرغ يفرغ قسم يقسم جمع يجمع ضرب يضرب طرح يطرح حسب يحسب عدّ يعد قاس يقيس وزن يزن لاحظ يلاحظ اكتشف يكتشف اخترع يخترع طور يطور تقدم يتقدم تأخر يتأخر نجح ينجح فشل يفشل فاز يفوز خسر يخسر لعب يلعب غنى يغني رسم يرسم صوّر يصور شاهد يشاهد سمع يسمع تحدث يتحدث تكلم يتكلم صمت يصمت ضحك يضحك بكى يبكي فرح يفرح حزن يحزن خاف يخاف أمن يأمن عاش يعيش مات يموت ولد يولد نشأ ينشأ تزوج يتزوج سافر يسافر هاجر يهاجر عاد يعود بقي يبقى استمر يستمر توقف يتوقف بدأ يبدأ أكمل يكمل أنهى ينهي واصل يواصل")
+ .split(/\s+/).forEach(function(w){TEXT_VERBS[w]=1});
+/* same-category word banks used only to complete distractors of the
+   same type when the text itself has too few (cities with cities…) */
+var TEXT_CATS={
+ "مدينة":"دمشق حلب حمص اللاذقية حماة بغداد البصرة الموصل القاهرة الإسكندرية مكة القدس غزة عمان بيروت الرياض جدة الدوحة المنامة مسقط صنعاء عدن الخرطوم طرابلس تونس الرباط قرطبة غرناطة إشبيلية طليطلة",
+ "بلد":"سوريا مصر العراق الأردن لبنان فلسطين السعودية قطر البحرين الكويت اليمن السودان ليبيا تونس المغرب الجزائر الأندلس الحجاز الشام فارس الروم الصين الهند",
+ "شخص":"عمر بن الخطاب أبو بكر الصديق عثمان بن عفان علي بن أبي طالب خالد بن الوليد صلاح الدين الأيوبي طارق بن زياد معاوية بن أبي سفيان هارون الرشيد ابن سينا الخوارزمي ابن خلدون",
+ "حيوان":"الأسد النمر الفهد الذئب الثعلب الأرنب الحصان الجمل البقرة الخروف الماعز الدجاجة البطة الحمامة السمكة القرش الحوت الدولفين الفيل الزرافة القرد الدب",
+ "نبات":"الشجرة النخلة الوردة الياسمين القمح الشعير الأرز الذرة العنب التفاح البرتقال الليمون الزيتون التين الرمان الأشجار النباتات الأزهار الجذور الأوراق",
+ "لون":"الأحمر الأزرق الأخضر الأصفر البرتقالي البنفسجي الوردي الأسود الأبيض الرمادي البني الذهبي",
+ "جسم":"الرأس العين الأذن الأنف الفم اللسان القلب الكبد الرئة المعدة اليد القدم الذراع الساق الدماغ العظم الجلد",
+ "ماء":"الماء البخار الثلج المطر الغيوم القطرات الجليد الندى الضباب البرد",
+ "طبيعة":"الشمس القمر النجوم السماء الأرض الجبل النهر البحر المحيط الصحراء الوادي الجزيرة الغابة السهل الأنهار البحار المحيطات الجبال السهول الوديان الجزر الغابات الرياح الهواء",
+ "مهنة":"المعلم الطبيب المهندس الفلاح الخباز النجار الحداد الخياط الحلاق البائع السائق الطيار",
+ "نحو":"الفاعل المفعول المبتدأ الخبر الفعل الاسم الحرف الجار المجرور النعت الحال التمييز الاستثناء النداء المضاف",
+ "إملاء":"الهمزة التنوين الشدة السكون المد الوصل القطع النبرة الألف الياء الواو التاء",
+ "شكل":"الدائرة المربع المثلث المستطيل المعين النجمة القلب البيضاوي المخمس المسدس",
+ "زمن":"الشتاء الربيع الصيف الخريف الصباح المساء الليل النهار الأسبوع الشهر السنة القرن"
+};
+var TEXT_CAT_OF={};
+Object.keys(TEXT_CATS).forEach(function(cat){
+  /* multiword person names are handled by the entity scan, not here */
+  if(cat==="شخص")return;
+  TEXT_CATS[cat].split(/\s+/).forEach(function(w){TEXT_CAT_OF[textBase(w)]=cat});
+});
+var TEXT_PERSONS=["أبو بكر الصديق","عمر بن الخطاب","عثمان بن عفان","علي بن أبي طالب",
+ "معاوية بن أبي سفيان","طارق بن زياد","صلاح الدين الأيوبي","أبو جعفر المنصور",
+ "هارون الرشيد","عبد الملك بن مروان","الوليد بن عبد الملك","عمر بن عبد العزيز",
+ "عقبة بن نافع","سعد بن أبي وقاص","خالد بن الوليد","عمرو بن العاص","نور الدين زنكي",
+ "الظاهر بيبرس","محمد الفاتح","سليمان القانوني","ابن سينا","ابن خلدون","ابن الهيثم",
+ "جابر بن حيان","الخوارزمي","الرازي","قطز"];
+var TEXT_NUMWORDS=["واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة",
+ "أحد عشر","اثنا عشر","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"];
 function textCleanWord(w){
-  return String(w||"").replace(/[ً-ٰٟـ]/g,"").replace(/[^؀-ۿA-Za-z0-9]/g,"");
+  return String(w||"").replace(/[\u064B-\u065F\u0670\u0640]/g,"")
+    .replace(/[^\u0600-\u06FFA-Za-z0-9]/g,"");
 }
 function textWords(sentence){
   return String(sentence||"").split(/\s+/).map(textCleanWord).filter(Boolean);
 }
 function textBase(w){
-  var b=w;
+  var b=textCleanWord(w);
   if(b.length>5&&b.indexOf("وال")===0)b=b.slice(1);
   if(b.length>4&&b.indexOf("ال")===0)b=b.slice(2);
   return b;
@@ -1010,35 +1150,112 @@ function textBase(w){
 function textDisplay(w){
   return (w.length>5&&w.indexOf("وال")===0)?w.slice(1):w;
 }
-function textSentences(text){
-  var raw=String(text||"").replace(/\r/g,"").split(/[.!؟?؛;\n]+/);
-  var out=[];
-  raw.forEach(function(part){
-    var s=part.replace(/^[\s\-–—•*·\d٠-٩]+[.)\-–—:]?\s*/,"").trim();
-    var words=textWords(s);
-    if(words.length>=4&&words.length<=30)out.push(s);
-  });
-  return out;
+function textNorm(s){
+  return textWords(s).map(textBase).join(" ");
 }
+function textIsVerbLike(w){
+  var b=textBase(w);
+  if(w.indexOf("ال")===0)return false; /* definite: noun, even if its root is a verb */
+  if(TEXT_VERBS[w]||TEXT_VERBS[b])return true;
+  /* imperfect-verb prefixes, with common noun exceptions */
+  if(/^[يتنا]/.test(w)&&w.length>=4&&
+     !/^(يوم|يد|يمين|نهر|نجم|نبات|نور|نار|نفس|نوع|تفاح|تمر|تاريخ|تربة|أرض|أسد|أم|أب|إسلام|إنسان|اسم|ابن|أخ)/.test(w))
+    return true;
+  if(/(وا|ون|ين)$/.test(w)&&w.length>=5&&w.indexOf("ال")!==0)return true;
+  return false;
+}
+var TEXT_VAGUE={};
+("كبير صغير جديد قديم مهم مختلف أول ثان آخر كثير قليل عظيم جميل قوي ضعيف سريع بطيء طويل قصير واسع ضيق عال منخفض حار بارد دافئ نظيف سهل صعب قريب بعيد معروف مشهور شيء أمر حال وقت مكان طريقة كلمة كلمات لفظ ألفاظ ناس إنسان شخص مثال أمثلة")
+ .split(/\s+/).forEach(function(w){TEXT_VAGUE[w]=1});
 function textIsCandidate(w){
+  /* a cloze/term answer must be a noun-like key term */
   if(!w||w.length<3)return false;
-  if(/^\d+$/.test(w))return false;
+  var vagueBase=textBase(w).replace(/^[وف]/,"");
+  if(TEXT_VAGUE[vagueBase]||TEXT_VAGUE[vagueBase.replace(/ة$/,"")])return false;
+  if(/^[0-9\u0660-\u0669]+$/.test(w))return false;
   if(TEXT_STOP[w]||TEXT_STOP[textBase(w)])return false;
-  return true;
+  if(textIsVerbLike(w))return false;
+  if(/^(بال|كال|لل|فال)/.test(w))return false;      /* preposition glued on */
+  if(/(ها|هم|هن|كم|كن|نا)$/.test(w)&&w.indexOf("ال")!==0)return false; /* possessive */
+  if(w.length>=4&&w.charAt(w.length-1)==="ه"&&w.indexOf("ال")!==0&&
+     !/(وجه|مياه|حياه|صلاه|زكاه)$/.test(w))return false;
+  return w.indexOf("ال")===0||/(ة|ية|ات)$/.test(w)||
+    !!TEXT_CAT_OF[textBase(w)]||w.length>=6;
 }
-function textTermPool(sentences,fullText,defs){
+function textParse(text){
+  var lines=String(text||"").replace(/\r/g,"").split("\n");
+  var headings=[],headingTerms={},sentences=[],seenLine=false,prevBlank=true;
+  lines.forEach(function(line){
+    var trimmed=line.trim();
+    if(!trimmed){prevBlank=true;return}
+    var lw=textWords(trimmed);
+    /* a short line with no sentence punctuation, at the start or after
+       a blank line, is a heading (not a sentence line of a list) */
+    if(lw.length>=1&&lw.length<=7&&!/[.!؟?؛;،:]/.test(trimmed)&&
+       lines.length>1&&(!seenLine||prevBlank)){
+      seenLine=true;prevBlank=false;
+      headings.push(trimmed);
+      lw.forEach(function(w){if(textIsCandidate(w))headingTerms[textBase(w)]=1});
+      return;
+    }
+    seenLine=true;prevBlank=false;
+    var parts=trimmed.split(/[.!؟?؛;]+/);
+    parts.forEach(function(part,pi){
+      var s=part.replace(/^[\s\-–—•*·0-9\u0660-\u0669]+[.)\-–—:]?\s*/,"")
+        .replace(/^[،,:]\s*/,"").trim();
+      var words=textWords(s);
+      if(words.length>=4&&words.length<=32)
+        sentences.push({s:s,words:words,idx:sentences.length,paraFirst:pi===0});
+    });
+  });
+  return{sentences:sentences,headings:headings,headingTerms:headingTerms};
+}
+function textDefinitions(sentences){
+  var defs=[],seen={};
+  function add(term,definition,sentence){
+    term=String(term||"").trim().replace(/^(?:[،,:؛\s]+|[وف](?=ال))+|[،,:؛\s]+$/g,"");
+    definition=String(definition||"").trim().replace(/^[،,:؛\s]+|[،,:؛\s]+$/g,"");
+    var tw=textWords(term),dw=textWords(definition);
+    if(!tw.length||tw.length>4||dw.length<3||dw.length>20)return;
+    if(TEXT_STOP[textCleanWord(tw[0])])return;
+    if(!textIsCandidate(textCleanWord(tw[tw.length-1]))&&tw.length===1)return;
+    if(tw.some(function(w){return textIsVerbLike(textCleanWord(w))}))return;
+    /* circular definition (التجمع هو تجمع…) teaches nothing: drop it */
+    var termBase=textBase(tw[tw.length-1]);
+    if(dw.some(function(w){return textBase(w)===termBase}))return;
+    var key=textNorm(term);
+    if(seen[key])return;seen[key]=1;
+    defs.push({term:term,definition:definition,sentence:sentence});
+  }
+  sentences.forEach(function(item){
+    var s=item.s,m;
+    if((m=s.match(/^(?:يقصد بـ|المقصود بـ|يُقصد بـ)\s*(.{2,32}?)\s+(?:هو|هي)\s+(.+)$/)))add(m[1],m[2],s);
+    else if((m=s.match(/^(?:يُعرّف|يعرف|تُعرّف|تعرف)\s+(.{2,32}?)\s+(?:بأنه|بأنها|بأنهما)\s+(.+)$/)))add(m[1],m[2],s);
+    else if((m=s.match(/^(.{2,40}?)\s*:\s*(.+)$/))&&textWords(m[1]).length<=4)add(m[1],m[2],s);
+    else if((m=s.match(/^(.{2,40}?)\s+(?:عبارة عن|يعني|تعني)\s+(.+)$/)))add(m[1],m[2],s);
+    else if((m=s.match(/^(.{2,40}?)\s+(?:هو|هي)\s+(.+)$/)))add(m[1],m[2],s);
+    else if((m=s.match(/^(.{4,70}?)\s+(?:يُسمى|يسمى|تُسمى|تسمى)\s+(?:بـ?)?([\u0600-\u06FF]{3,24})\s*$/)))
+      add(m[2],m[1],s);
+    else if((m=s.match(/^(?:يطلق على|تطلق على|يُطلق على)\s+(.{4,60}?)\s+(?:اسم\s+)?([\u0600-\u06FF]{3,24})\s*$/)))
+      add(m[2],m[1],s);
+  });
+  return defs;
+}
+function textTermPool(parsed,defs,fullText){
   var freq={},surface={},quoted={};
   var qm=String(fullText||"").match(/«([^»]{2,40})»|"([^"]{2,40})"/g)||[];
   qm.forEach(function(m){
     var t=textCleanWord(m.replace(/[«»"]/g,"").trim().split(/\s+/)[0]);
     if(t)quoted[textBase(t)]=1;
   });
-  var defBases={};
-  (defs||[]).forEach(function(d){
-    textWords(d.term).forEach(function(w){defBases[textBase(w)]=1});
+  var defBases={},defPartBases={};
+  defs.forEach(function(d){
+    var tw=textWords(d.term);
+    tw.forEach(function(w){defBases[textBase(w)]=1});
+    tw.slice(1).forEach(function(w){defPartBases[textBase(w)]=1});
   });
-  sentences.forEach(function(s){
-    textWords(s).forEach(function(w){
+  parsed.sentences.forEach(function(item){
+    item.words.forEach(function(w){
       if(!textIsCandidate(w))return;
       var b=textBase(w),disp=textDisplay(w);
       freq[b]=(freq[b]||0)+1;
@@ -1047,177 +1264,409 @@ function textTermPool(sentences,fullText,defs){
   });
   var pool=Object.keys(freq).map(function(b){
     var w=surface[b];
-    var score=freq[b]*3+Math.min(w.length,10)*0.35+(quoted[b]?6:0)+
-      (defBases[b]?5:0)+(w.indexOf("ال")===0?1.2:0);
-    return{base:b,word:w,freq:freq[b],score:score,strong:freq[b]>=2||quoted[b]||defBases[b]};
+    var cat=TEXT_CAT_OF[b]||null;
+    var score=freq[b]*3+Math.min(w.length,10)*0.3+(quoted[b]?6:0)+
+      (defBases[b]?6:0)+(parsed.headingTerms[b]?5:0)+(cat?3:0)+
+      (w.indexOf("ال")===0?1:0);
+    return{base:b,word:w,freq:freq[b],score:score,cat:cat,
+      strong:freq[b]>=2||!!quoted[b]||!!defBases[b]||!!parsed.headingTerms[b]};
   });
   pool.sort(function(a,b){return b.score-a.score});
+  pool=pool.filter(function(t){return !defPartBases[t.base]});
   var strong=pool.filter(function(t){return t.strong});
-  /* prefer repeated / defined / quoted terms; only fall back to one-off
-     long words when the text is too thin to fill the options */
-  var chosen=strong.length>=12?strong:pool.filter(function(t){
-    return t.strong||t.word.length>=6});
-  return chosen.slice(0,48);
+  var chosen=strong.length>=10?strong:pool.filter(function(t){
+    return t.strong||(t.word.indexOf("ال")===0&&t.word.length>=6)});
+  return chosen.slice(0,44);
 }
-function textDefinitions(sentences){
-  var defs=[],seen={};
-  function add(term,definition,sentence){
-    term=String(term||"").trim().replace(/^[،,:؛\s]+|[،,:؛\s]+$/g,"");
-    definition=String(definition||"").trim().replace(/^[،,:؛\s]+|[،,:؛\s]+$/g,"");
-    var tw=textWords(term),dw=textWords(definition);
-    if(!tw.length||tw.length>4||dw.length<2||dw.length>18)return;
-    if(!textIsCandidate(textCleanWord(tw[tw.length-1])))return;
-    var key=textBase(textCleanWord(tw.join(" ")));
-    if(seen[key])return;seen[key]=1;
-    defs.push({term:term,definition:definition,sentence:sentence});
-  }
-  sentences.forEach(function(s){
-    var m;
-    if((m=s.match(/^(.{2,42}?)\s+(?:هو|هي)\s+(.+)$/)))add(m[1],m[2],s);
-    else if((m=s.match(/^(.{2,42}?)\s+(?:عبارة عن|يعني|تعني)\s+(.+)$/)))add(m[1],m[2],s);
-    else if((m=s.match(/(?:يُسمى|يسمى|تُسمى|تسمى|يطلق على|تطلق على)\s+(?:هذه العملية|هذا|هذه)?\s*(?:بـ?|ال)?([؀-ۿ]{3,20})\s*$/)))
-      add(m[1],"ما ورد في النص: "+s,s);
-    else if((m=s.match(/^(?:يقصد بـ|المقصود بـ)\s*([؀-ۿ\s]{2,30}?)\s+(?:هو|هي)\s+(.+)$/)))add(m[1],m[2],s);
+function textSentenceScore(item,poolByBase,defSentences){
+  var s=item.s,score=0;
+  if(defSentences[s])score+=10;
+  if(/لأن|بسبب|لذلك|لهذا|نتيجة|مما أدى|لكي|حتى/.test(s))score+=8;
+  if(/[0-9\u0660-\u0669]/.test(s))score+=7;
+  if(/يُسمى|يسمى|تسمى|يعني|عبارة عن/.test(s))score+=6;
+  if(item.paraFirst)score+=3;
+  if(item.words.length>=6&&item.words.length<=22)score+=3;
+  item.words.forEach(function(w){
+    var t=poolByBase[textBase(w)];
+    if(t&&t.strong)score+=1.2;
   });
-  return defs;
-}
-function textBlankOut(sentence,word){
-  var parts=String(sentence).split(/(\s+)/),done=false;
-  for(var i=0;i<parts.length;i++){
-    if(done)break;
-    if(/^\s+$/.test(parts[i]))continue;
-    if(textCleanWord(parts[i])===word){
-      parts[i]=parts[i].replace(word,"______");done=true;
-    }
-  }
-  return done?parts.join(""):null;
-}
-function textOptions(correct,distractors,n,seed){
-  var seen={},opts=[];
-  seen[String(correct).trim()]=1;
-  distractors.forEach(function(d){
-    d=String(d||"").trim();
-    if(d&&!seen[d]&&opts.length<n-1){seen[d]=1;opts.push(d)}
-  });
-  if(opts.length<n-1)return null;
-  var pos=((seed%n)+n)%n;
-  opts.splice(pos,0,String(correct).trim());
-  return{options:opts,correct:pos};
+  return score;
 }
 function extractQuestionsFromText(text,wantCount,wantOpts){
-  var sentences=textSentences(text);
+  var parsed=textParse(text);
+  var sentences=parsed.sentences;
   var defs=textDefinitions(sentences);
-  var pool=textTermPool(sentences,text,defs);
-  var poolWords=pool.map(function(t){return t.word});
-  function termDistractors(correct,context){
-    var cb=textBase(textCleanWord(correct));
-    var inContext={};
-    textWords(context||"").forEach(function(w){inContext[textBase(w)]=1});
-    var correctDefinite=String(correct).indexOf("ال")===0;
-    return shuffled(poolWords.filter(function(w){
-      var wb=textBase(w);
-      /* near-synonyms of the correct term (الماء/المياه) would make a
-         second right answer, so they never serve as distractors */
-      var nearSyn=wb.indexOf(cb)===0||cb.indexOf(wb)===0||
-        (wb.length>=3&&cb.length>=3&&wb.slice(0,3)===cb.slice(0,3));
-      return wb!==cb&&!nearSyn&&!inContext[wb]&&
-        w.indexOf(correct)<0&&correct.indexOf(w)<0;
-    })).sort(function(a,b){
-      var da=(a.indexOf("ال")===0)===correctDefinite?0:1;
-      var db=(b.indexOf("ال")===0)===correctDefinite?0:1;
-      if(da!==db)return da-db;
-      return Math.abs(a.length-correct.length)-Math.abs(b.length-correct.length);
-    });
-  }
-  var defQs=[],clozeQs=[],numQs=[],seenQ={};
-  function push(list,q,correct,distractors){
-    if(!q||seenQ[q])return false;
-    var built=textOptions(correct,distractors,wantOpts,list.length+defQs.length+clozeQs.length+numQs.length);
-    if(!built)return false;
-    seenQ[q]=1;
-    list.push({q:q,options:built.options,correct:built.correct});
-    return true;
-  }
-  /* definition questions, alternating direction */
-  defs.forEach(function(d,i){
-    if(d.definition.indexOf("ما ورد في النص")===0){
-      push(defQs,"ما المصطلح الذي ورد في النص لهذه العملية؟ «"+d.sentence.replace(d.term,"______")+"»",
-        d.term,termDistractors(d.term,d.sentence));
-    }else if(i%2===0){
-      var others=defs.filter(function(o){return o!==d&&o.definition.indexOf("ما ورد")!==0})
-        .map(function(o){return o.definition});
-      /* not enough other definitions for the chosen option count:
-         ask for the term instead, distractors come from the term pool */
-      if(!push(defQs,"ما المقصود بـ«"+d.term+"» وفق النص؟",d.definition,shuffled(others)))
-        push(defQs,"ما المصطلح الذي يعني: "+d.definition+"؟",d.term,termDistractors(d.term,d.definition));
-    }else{
-      push(defQs,"ما المصطلح الذي يعني: "+d.definition+"؟",d.term,termDistractors(d.term,d.definition));
-    }
-  });
-  /* cloze questions: every (sentence, key term) pair is a candidate,
-     chosen greedily for variety — one per sentence, and the same
-     correct term at most twice before others get their turn */
+  var pool=textTermPool(parsed,defs,text);
+  var poolByBase={};
+  pool.forEach(function(t){poolByBase[t.base]=t});
   var defSentences={};
   defs.forEach(function(d){defSentences[d.sentence]=1});
-  var clozeCands=[];
-  sentences.forEach(function(s,si){
-    var words=textWords(s);
-    if(words.length<5||words.length>24)return;
-    var inSentence={};
-    words.forEach(function(w,wi){
-      if(wi===0)return;
-      for(var i=0;i<pool.length;i++){
-        if(pool[i].word===w&&!inSentence[pool[i].base]&&
-           !(w.charAt(0)==="و"&&w.indexOf("وال")!==0)){
-          inSentence[pool[i].base]=1;
-          var score=pool[i].score+(words.length>=6&&words.length<=22?4:0)-
-            (defSentences[s]?7:0);
-          clozeCands.push({s:s,si:si,term:pool[i],score:score});
-          break;
-        }
-      }
-    });
-  });
-  clozeCands.sort(function(a,b){return b.score-a.score});
-  var usedSentence={},termUse={};
-  [1,2,3,99].forEach(function(cap){
-    clozeCands.forEach(function(c){
-      if(usedSentence[c.si])return;
-      if((termUse[c.term.base]||0)>=cap)return;
-      var blanked=textBlankOut(c.s,c.term.word);
-      if(!blanked)return;
-      if(push(clozeQs,"أكمل الفراغ وفق النص: "+blanked,c.term.word,
-              termDistractors(c.term.word,c.s))){
-        usedSentence[c.si]=1;
-        termUse[c.term.base]=(termUse[c.term.base]||0)+1;
-      }
-    });
-  });
-  /* number cloze questions */
-  sentences.forEach(function(s){
-    var m=s.match(/[0-9٠-٩]+/);
-    if(!m)return;
-    var numStr=m[0];
-    var arabic=/[٠-٩]/.test(numStr);
-    var val=parseInt(numStr.replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)}),10);
-    if(isNaN(val))return;
-    function fmt(v){
-      var str=String(v);
-      return arabic?str.replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c]}):str;
+  sentences.forEach(function(item){
+    item.score=textSentenceScore(item,poolByBase,defSentences)});
+  var candidates=[],dropped=0,seenStem={};
+  function nearSyn(a,b){
+    var na=textNorm(a),nb=textNorm(b);
+    if(!na||!nb)return true;
+    if(na===nb)return true;
+    var wa=na.split(" "),wb=nb.split(" ");
+    if(wa.length===1&&wb.length===1){
+      var x=wa[0],y=wb[0];
+      if(x.indexOf(y)===0||y.indexOf(x)===0)return true;
+      if(x.length>=3&&y.length>=3&&x.slice(0,3)===y.slice(0,3))return true;
+      return false;
     }
-    var cands=[val+1,val-1,val+2,val*2,val+10,val-2].filter(function(v){return v>=0&&v!==val});
-    push(numQs,"أكمل الفراغ وفق النص: "+s.replace(numStr,"______"),
-      numStr,shuffled(cands).map(fmt));
+    return na.indexOf(nb)>-1||nb.indexOf(na)>-1;
+  }
+  function wordOverlap(a,b){
+    var set={},wa=textWords(a).map(textBase),wb=textWords(b).map(textBase),hit=0;
+    wa.forEach(function(w){set[w]=1});
+    wb.forEach(function(w){if(set[w])hit++});
+    return wb.length?hit/wb.length:1;
+  }
+  /* Quality gate: exact option count, no duplicates, no near-synonyms,
+     nothing already visible in the stem, similar-length options. */
+  function build(type,score,stem,correct,distractors,sentenceIdx){
+    stem=String(stem||"").trim();correct=String(correct||"").trim();
+    if(!stem||!correct||seenStem[stem]){dropped++;return false}
+    var stemNorm=" "+textNorm(stem)+" ";
+    if(stemNorm.indexOf(" "+textNorm(correct)+" ")>-1){dropped++;return false}
+    var chosen=[],seen={};
+    seen[textNorm(correct)]=1;
+    (distractors||[]).forEach(function(d){
+      d=String(d||"").trim();
+      if(!d||chosen.length>=wantOpts-1)return;
+      var nd=textNorm(d);
+      if(!nd||seen[nd])return;
+      if(nearSyn(d,correct))return;
+      if(chosen.some(function(c){return nearSyn(c,d)}))return;
+      if(stemNorm.indexOf(" "+nd+" ")>-1)return;
+      var ratio=d.length/Math.max(1,correct.length);
+      if(textWords(correct).length===1&&textWords(d).length===1){
+        if(ratio<0.45||ratio>2.2)return;
+      }else if(ratio<0.32||ratio>3)return;
+      seen[nd]=1;chosen.push(d);
+    });
+    if(chosen.length<wantOpts-1){dropped++;return false}
+    var pos=(stem.length+candidates.length)%wantOpts;
+    var options=chosen.slice();options.splice(pos,0,correct);
+    seenStem[stem]=1;
+    candidates.push({q:stem,options:options,correct:pos,type:type,
+      score:score,sentenceIdx:sentenceIdx,correctKey:textNorm(correct)});
+    return true;
+  }
+  function inStem(word,stem){
+    return (" "+textNorm(stem)+" ").indexOf(" "+textNorm(word)+" ")>-1;
+  }
+  /* Distractors for a term answer, same category first:
+     known category -> only that category; defined term -> other defined
+     terms; otherwise other strong key terms of similar shape. */
+  function termDistractors(correct,stem){
+    var cb=textBase(textWords(correct).slice(-1)[0]||correct);
+    var cat=TEXT_CAT_OF[textBase(correct)]||TEXT_CAT_OF[cb]||null;
+    var out=[];
+    function consider(w){
+      if(w&&!nearSyn(w,correct)&&!inStem(w,stem)&&out.indexOf(w)<0)out.push(w);
+    }
+    if(cat){
+      var correctDefined=defs.some(function(d){
+        return textNorm(d.term)===textNorm(correct)});
+      if(correctDefined||textWords(correct).length>1)
+        defs.forEach(function(d){consider(d.term)});
+      pool.forEach(function(t){if(t.cat===cat)consider(t.word)});
+      shuffled(TEXT_CATS[cat].split(/\s+/)).forEach(consider);
+      return out;
+    }
+    var isDefined=defs.some(function(d){return textNorm(d.term)===textNorm(correct)});
+    if(isDefined||textWords(correct).length>1){
+      defs.forEach(function(d){consider(d.term)});
+    }
+    var definite=String(correct).indexOf("ال")===0;
+    pool.filter(function(t){
+      return t.strong&&!/ية$/.test(t.word)&&t.cat!=="مدينة"&&t.cat!=="بلد";
+    }).sort(function(a,b){
+      var da=(a.word.indexOf("ال")===0)===definite?0:1;
+      var db=(b.word.indexOf("ال")===0)===definite?0:1;
+      if(da!==db)return da-db;
+      return Math.abs(a.word.length-correct.length)-
+             Math.abs(b.word.length-correct.length);
+    }).forEach(function(t){consider(t.word)});
+    return out;
+  }
+  /* ---- 1) definition questions ---- */
+  defs.forEach(function(d,i){
+    var sIdx=-1;
+    sentences.forEach(function(it){if(it.s===d.sentence)sIdx=it.idx});
+    var defOpts=defs.filter(function(o){
+      return o!==d&&!inStem(d.term,o.definition)&&
+        Math.abs(o.definition.length-d.definition.length)<=
+          Math.max(24,d.definition.length*0.9);
+    }).map(function(o){return o.definition});
+    var termStem="ما المصطلح الذي يعني: "+d.definition+"؟";
+    var defStem="ما المقصود بـ«"+d.term+"» وفق النص؟";
+    var first=i%2===0?"def":"term",done=false;
+    if(first==="def")
+      done=build("definition",100-i,defStem,d.definition,shuffled(defOpts),sIdx);
+    if(!done)
+      done=build("definition",99-i,termStem,d.term,
+        termDistractors(d.term,termStem),sIdx);
+    if(!done&&first==="term")
+      build("definition",98-i,defStem,d.definition,shuffled(defOpts),sIdx);
   });
-  /* interleave types so the set is varied */
-  var lists=[defQs,clozeQs,numQs],all=[],added=true;
-  while(added){
-    added=false;
-    lists.forEach(function(list){
-      if(list.length){all.push(list.shift());added=true}
+  /* ---- clause banks for cause / condition / effect questions ---- */
+  var causes=[],conditions=[],effects=[],factual=[];
+  function cleanClause(c){
+    return String(c||"").trim().replace(/^[،,:؛\s]+|[،,:؛\s]+$/g,"")
+      .replace(/^(?:و|ف|ثم)\s+/,"");
+  }
+  sentences.forEach(function(item){
+    var s=item.s,m;
+    if((m=s.match(/^(.+?)\s+(لأنّه|لأنه|لأنها|لأنهم|لأنهن|لأنّ|لأن|بسبب أن|بسبب)\s+(.+)$/)))
+      causes.push({main:cleanClause(m[1]),clause:cleanClause(
+        m[2].indexOf("بسبب")===0?"بسبب "+m[3]:
+        m[2].length>3?m[2]+" "+m[3]:m[3]),item:item});
+    else if((m=s.match(/^(.+?)\s+(?:لكي)\s+(.+)$/))&&
+            textWords(m[1]).length>=2)
+      causes.push({main:cleanClause(m[1]),clause:"لكي "+cleanClause(m[2]),item:item});
+    if((m=s.match(/^(.+?)\s+(إذا|عندما|حينما|حين)\s+(.+)$/))&&
+       textWords(m[1]).length>=2)
+      conditions.push({main:cleanClause(m[1]),
+        clause:m[2]+" "+cleanClause(m[3]),item:item});
+    if((m=s.match(/^(.+?)\s+(?:لذلك|لهذا|نتيجة لذلك|مما أدى إلى|فأدى ذلك إلى)\s+(.+)$/)))
+      effects.push({main:cleanClause(m[1]),clause:cleanClause(m[2]),item:item});
+    if(!defSentences[s]&&item.words.length>=4&&item.words.length<=15)
+      factual.push(cleanClause(s));
+  });
+  function clauseDistractors(correct,stem,primary){
+    var out=[];
+    function consider(c){
+      c=cleanClause(c);
+      if(!c||nearSyn(c,correct)||inStem(c,stem))return;
+      if(wordOverlap(correct,c)>0.62)return;
+      if(out.indexOf(c)<0)out.push(c);
+    }
+    var prim=[],fill=[];
+    shuffled(primary||[]).forEach(function(c){
+      var before=out.length;consider(c);
+      if(out.length>before)prim.push(out[out.length-1])});
+    shuffled(factual).forEach(function(c){
+      var before=out.length;consider(c);
+      if(out.length>before)fill.push(out[out.length-1])});
+    function byLen(a,b){
+      return Math.abs(a.length-correct.length)-
+             Math.abs(b.length-correct.length)}
+    return prim.sort(byLen).concat(fill.sort(byLen));
+  }
+  /* ---- 2) cause questions: لماذا…؟ ---- */
+  causes.forEach(function(c,i){
+    var mw=textWords(c.main),cw=textWords(c.clause);
+    if(mw.length<2||mw.length>15||cw.length<3||cw.length>18)return;
+    if(/^(هو|هي|هذا|هذه)\b/.test(c.main))return;
+    if(/\s(هو|هي)\s/.test(c.main))return;
+    var stem="لماذا "+c.main.replace(/[؟?]$/,"")+"؟";
+    build("cause",92-i+c.item.score*0.2,stem,c.clause,
+      clauseDistractors(c.clause,stem,
+        causes.filter(function(o){return o!==c}).map(function(o){return o.clause})),
+      c.item.idx);
+  });
+  /* ---- 3) condition questions: متى…؟ (spelling rules live here) ---- */
+  conditions.forEach(function(c,i){
+    var mw=textWords(c.main),cw=textWords(c.clause);
+    if(mw.length<2||mw.length>15||cw.length<3||cw.length>18)return;
+    if(/^(هو|هي|هذا|هذه)\b/.test(c.main))return;
+    if(/\s(هو|هي)\s/.test(c.main))return;
+    var stem="متى "+c.main.replace(/[؟?]$/,"")+"؟";
+    build("condition",90-i+c.item.score*0.2,stem,c.clause,
+      clauseDistractors(c.clause,stem,
+        conditions.filter(function(o){return o!==c})
+          .map(function(o){return o.clause})),
+      c.item.idx);
+  });
+  /* ---- 4) effect cloze: … لذلك ______ ---- */
+  effects.forEach(function(c,i){
+    var cw=textWords(c.clause);
+    if(cw.length<3||cw.length>18)return;
+    var stem="أكمل الفراغ وفق النص: "+c.main+"، لذلك ______.";
+    build("cause",86-i,stem,c.clause,
+      clauseDistractors(c.clause,stem,
+        effects.filter(function(o){return o!==c}).map(function(o){return o.clause})),
+      c.item.idx);
+  });
+  /* ---- 5) number / date / percent questions ---- */
+  function fmtNum(v,arabic){
+    var str=String(v);
+    return arabic?str.replace(/\d/g,function(ch){return "٠١٢٣٤٥٦٧٨٩"[+ch]}):str;
+  }
+  sentences.forEach(function(item){
+    var s=item.s;
+    var re=/[0-9\u0660-\u0669]+/g,m;
+    while((m=re.exec(s))!==null){
+      var numStr=m[0],before=s.slice(Math.max(0,m.index-16),m.index);
+      if(/(سؤال|صفحة|تمرين|نشاط|شكل|جدول|مثال)\s*$/.test(before))continue;
+      var arabic=/[\u0660-\u0669]/.test(numStr);
+      var val=parseInt(numStr.replace(/[\u0660-\u0669]/g,function(ch){
+        return "٠١٢٣٤٥٦٧٨٩".indexOf(ch)}),10);
+      if(isNaN(val))continue;
+      var after=s.slice(m.index+numStr.length,m.index+numStr.length+18);
+      var isYear=val>=1000||/(عام|سنة|هـ|ميلاد)/.test(before+after);
+      var isPercent=/بالمئة|بالمائة|%|٪/.test(after)||/نسبة|نحو/.test(before)&&val<=100;
+      var offsets=isYear?[10,-10,25,-25,50,-50,5,-5,100,-100]:
+        isPercent?[5,-5,10,-10,15,-15,20,-20]:
+        [1,-1,2,-2,10,-10,3,-3];
+      var cands=offsets.map(function(o){return val+o})
+        .filter(function(v){return v>=0&&v!==val&&(!isPercent||v<=100)});
+      if(!isYear&&!isPercent&&val>=4)cands.push(val*2);
+      cands.sort(function(a,b){
+        var da=Math.abs(String(a).length-String(val).length);
+        var db=Math.abs(String(b).length-String(val).length);
+        return da!==db?da-db:Math.abs(a-val)-Math.abs(b-val)});
+      var stem="أكمل الفراغ وفق النص: "+
+        s.slice(0,m.index)+"______"+s.slice(m.index+numStr.length)+".";
+      if(build("number",88+item.score*0.2,stem,numStr,
+          cands.map(function(v){return fmtNum(v,arabic)}),item.idx))break;
+    }
+    /* written-out numbers (خمسة، عشرة…) get neighbouring number words */
+    var toks=s.split(/\s+/);
+    for(var ti=1;ti<toks.length;ti++){
+      var w=textCleanWord(toks[ti]);
+      var ni=TEXT_NUMWORDS.indexOf(w);
+      if(ni<0||w==="واحد")continue;
+      var near=[];
+      [1,-1,2,-2,3,-3].forEach(function(o){
+        var j=ni+o;
+        if(j>=0&&j<TEXT_NUMWORDS.length)near.push(TEXT_NUMWORDS[j])});
+      var stem2="أكمل الفراغ وفق النص: "+
+        toks.map(function(t,k){return k===ti?t.replace(w,"______"):t}).join(" ")+".";
+      if(build("number",84+item.score*0.2,stem2,w,near,item.idx))break;
+    }
+  });
+  /* ---- 6) place & person questions (same subtype distractors) ---- */
+  function entityCandidates(names,type,score){
+    sentences.forEach(function(item){
+      names.forEach(function(name){
+        var at=item.s.indexOf(name);
+        if(at<0)return;
+        var beforeCh=at>0?item.s.charAt(at-1):" ";
+        var afterCh=item.s.charAt(at+name.length)||" ";
+        if(/[\u0600-\u06FF]/.test(beforeCh)||/[\u0600-\u06FF]/.test(afterCh))
+          return; /* substring of a longer word, not the entity */
+        if(item.s.indexOf(name,at+name.length)>-1)return; /* appears twice */
+        var stem="أكمل الفراغ وفق النص: "+
+          item.s.slice(0,at)+"______"+item.s.slice(at+name.length)+".";
+        var inText=names.filter(function(n){
+          return n!==name&&text.indexOf(n)>-1});
+        var rest=shuffled(names.filter(function(n){
+          return n!==name&&text.indexOf(n)<0}));
+        build(type,score+item.score*0.2,stem,name,inText.concat(rest),item.idx);
+      });
     });
   }
-  return{questions:all.slice(0,wantCount),available:all.length,
+  entityCandidates(TEXT_CATS["مدينة"].split(/\s+/),"place",82);
+  entityCandidates(TEXT_CATS["بلد"].split(/\s+/),"place",80);
+  entityCandidates(TEXT_PERSONS,"person",84);
+  /* titled persons not in the known list: الخليفة/القائد/العالم + name */
+  sentences.forEach(function(item){
+    var m=item.s.match(/(الخليفة|الملك|السلطان|الأمير|القائد|العالم|الشاعر|الإمام|النبي|الرسول|الصحابي)\s+([\u0600-\u06FF]{3,}(?:\s+(?:بن|ابن)\s+[\u0600-\u06FF]{3,})?(?:\s+[\u0600-\u06FF]{3,})?)/);
+    if(!m)return;
+    var name=m[2].split(/\s+/).filter(function(w){
+      return !TEXT_STOP[textCleanWord(w)]&&!textIsVerbLike(textCleanWord(w))&&
+        !/^(في|عام|سنة|الذي|ثم|إلى|من|على)$/.test(textCleanWord(w));
+    }).join(" ");
+    if(!name||TEXT_PERSONS.indexOf(name)>-1)return;
+    var at=item.s.indexOf(name,m.index);
+    if(at<0)return;
+    var stem="أكمل الفراغ وفق النص: "+
+      item.s.slice(0,at)+"______"+item.s.slice(at+name.length)+".";
+    build("person",83+item.score*0.2,stem,name,shuffled(TEXT_PERSONS),item.idx);
+  });
+  /* ---- 7) quoted example words (spelling/grammar examples) ---- */
+  var quotedWords=[];
+  (String(text).match(/«([^»]{2,24})»/g)||[]).forEach(function(m){
+    var w=m.replace(/[«»]/g,"").trim();
+    if(textWords(w).length===1&&quotedWords.indexOf(w)<0)quotedWords.push(w);
+  });
+  if(quotedWords.length>=wantOpts){
+    sentences.forEach(function(item){
+      if(!/(تكتب|يُكتب|يكتب|تُكتب|مثال|مثل|كلمة|تنتهي|تبدأ|همزة|تاء|ألف|تنوين|تلفظ|تُنطق|تنطق)/.test(item.s))return;
+      quotedWords.forEach(function(w){
+        var needle="«"+w+"»",at=item.s.indexOf(needle);
+        if(at<0)return;
+        var stem="أكمل الفراغ وفق النص: "+
+          item.s.slice(0,at)+"«______»"+item.s.slice(at+needle.length)+".";
+        /* prefer examples of a different rule (different ending) so no
+           second option also satisfies the rule in the stem */
+        var exOpts=quotedWords.filter(function(o){return o!==w}).sort(function(a,b){
+          var da=a.charAt(a.length-1)===w.charAt(w.length-1)?1:0;
+          var db=b.charAt(b.length-1)===w.charAt(w.length-1)?1:0;
+          return da-db});
+        build("example",87+item.score*0.2,stem,w,exOpts,item.idx);
+      });
+    });
+  }
+  /* ---- 8) key-term cloze (defined terms first, then strong terms) ---- */
+  var ranked=sentences.slice().sort(function(a,b){return b.score-a.score});
+  defs.forEach(function(d){
+    ranked.forEach(function(item){
+      if(item.s===d.sentence)return;
+      var at=item.s.indexOf(d.term);
+      if(at<=0)return;
+      if(item.s.indexOf(d.term,at+d.term.length)>-1)return;
+      var stem="أكمل الفراغ وفق النص: "+
+        item.s.slice(0,at)+"______"+item.s.slice(at+d.term.length)+".";
+      build("term",78+item.score*0.3,stem,d.term,
+        termDistractors(d.term,stem),item.idx);
+    });
+  });
+  pool.filter(function(t){return t.strong}).forEach(function(term){
+    ranked.forEach(function(item){
+      if(defSentences[item.s])return;
+      if(item.words.length<5||item.words.length>24)return;
+      if(item.score<6&&term.freq<3&&!term.cat)return;
+      var toks=item.s.split(/(\s+)/),done=false;
+      for(var i=0;i<toks.length&&!done;i++){
+        if(/^\s+$/.test(toks[i]))continue;
+        if(textCleanWord(toks[i])!==term.word&&
+           textCleanWord(toks[i])!=="و"+term.word)continue;
+        if(i===0)return; /* never blank the opening word */
+        var stemToks=toks.slice();
+        stemToks[i]=toks[i].replace(term.word,"______");
+        var stem="أكمل الفراغ وفق النص: "+stemToks.join("")+".";
+        if(build("term",62+term.score+item.score*0.3,stem,term.word,
+            termDistractors(term.word,stem),item.idx))done=true;
+        return; /* one candidate per (term, sentence) */
+      }
+    });
+  });
+  /* ---- selection: round-robin by type, one per sentence, one per
+         correct answer, best scores first within each type ---- */
+  var typeOrder=["definition","cause","condition","number","person",
+    "place","example","term"];
+  var byType={};
+  typeOrder.forEach(function(t){byType[t]=[]});
+  candidates.forEach(function(c){(byType[c.type]||byType.term).push(c)});
+  typeOrder.forEach(function(t){
+    byType[t].sort(function(a,b){return b.score-a.score})});
+  var picked=[],usedSentence={},usedCorrect={};
+  var progressed=true;
+  while(picked.length<wantCount&&progressed){
+    progressed=false;
+    for(var ti2=0;ti2<typeOrder.length&&picked.length<wantCount;ti2++){
+      var list=byType[typeOrder[ti2]];
+      while(list.length&&
+            (usedSentence[list[0].sentenceIdx]||usedCorrect[list[0].correctKey]))
+        list.shift();
+      if(list.length){
+        var c=list.shift();
+        picked.push(c);progressed=true;
+        if(c.sentenceIdx>=0)usedSentence[c.sentenceIdx]=1;
+        usedCorrect[c.correctKey]=1;
+      }
+    }
+  }
+  var types={};
+  picked.forEach(function(c){types[c.type]=(types[c.type]||0)+1});
+  return{questions:picked.map(function(c){
+      return{q:c.q,options:c.options,correct:c.correct}}),
+    available:candidates.length,dropped:dropped,types:types,
     sentences:sentences.length,terms:pool.length,definitions:defs.length};
 }
 /* TEXT-EXTRACT-END */
@@ -1226,13 +1675,14 @@ var TEXT_EXAMPLE=
 "التبخر هو تحول الماء السائل إلى بخار بفعل حرارة الشمس. "+
 "تصعد حرارة الشمس إلى سطح البحار والأنهار والبحيرات فتسخن الماء. "+
 "التكاثف هو تحول بخار الماء إلى قطرات صغيرة عندما يبرد الهواء في الأعلى. "+
+"يتكاثف بخار الماء في السماء لأن الهواء في الأعلى بارد لا يستطيع حمل بخار كثير. "+
 "تتجمع قطرات الماء الصغيرة في السماء وتكوّن الغيوم البيضاء. "+
 "الهطول هو نزول الماء من الغيوم إلى الأرض على شكل مطر أو ثلج. "+
 "يسقط المطر على الجبال والسهول فيسقي النباتات والأشجار. "+
-"التجمع هو تجمع مياه الأمطار في الأنهار والبحيرات والمياه الجوفية تحت الأرض. "+
+"التجمع هو عودة مياه الأمطار إلى الأنهار والبحيرات والمياه الجوفية تحت الأرض. "+
 "تشرب النباتات الماء من التربة وتمتصه الجذور العميقة. "+
 "يحتاج الإنسان إلى الماء النظيف للشرب والزراعة والصناعة. "+
-"تغطي البحار والمحيطات مساحة كبيرة من سطح الأرض. "+
+"تغطي البحار والمحيطات نحو 71 بالمئة من سطح الأرض. "+
 "عندما تنخفض حرارة الهواء في الشتاء يتجمد الماء ويتحول إلى ثلج. "+
 "تذوب الثلوج في الربيع وتجري المياه في الأنهار من جديد. "+
 "تحمل الرياح الغيوم من مكان إلى مكان آخر بعيد. "+
@@ -1259,9 +1709,20 @@ $("text-gen").addEventListener("click",function(){
     $("t-subject").value=firstLine;refreshIdentity();
   }
   renderQuestions();
-  toast("استخرجنا "+r.questions.length+" سؤالاً من النص ("+r.sentences+" جملة، "+r.terms+" كلمة مفتاحية)"+
-    (r.questions.length<genOpts.textCount?" — النص لم يكفِ لـ"+genOpts.textCount+" سؤالاً، فأضف فقرات أخرى إن أردت المزيد":"")+
-    " — راجع كل سؤال وجوابه الصحيح وعدّله قبل البدء");
+  var TYPE_LBL={definition:"تعريف",cause:"سبب",condition:"شرط/متى",
+    number:"عدد/تاريخ",person:"شخص",place:"مكان",example:"مثال",term:"إكمال مصطلح"};
+  var breakdown=Object.keys(r.types||{}).map(function(t){
+    return TYPE_LBL[t]+" "+r.types[t]}).join("، ");
+  var shortfall=r.questions.length<genOpts.textCount;
+  $("extract-note").textContent=
+    "استخرجنا "+r.questions.length+" سؤالاً منطقياً من "+r.sentences+" جملة"+
+    (breakdown?" ("+breakdown+")":"")+
+    (shortfall?". طلبت "+genOpts.textCount+"، لكن بقية الجمل لم تصنع أسئلة بخيارات منطقية فتخطيناها بدل إخراج أسئلة ضعيفة — أضف فقرات أخرى إن أردت المزيد":"")+
+    ". الخيارات الخاطئة من نفس نوع الجواب الصحيح، ومع ذلك راجع كل سؤال وجوابه في بطاقات المراجعة تحت وعدّل أو احذف ما لا يناسبك قبل البدء.";
+  toast("استخرجنا "+r.questions.length+" سؤالاً منطقياً"+
+    (breakdown?" ("+breakdown+")":"")+
+    (shortfall?" — أقل من المطلوب لأننا تخطينا الجمل الضعيفة بدل أسئلة غير منطقية":"")+
+    " — راجعها وعدّل ما تشاء قبل البدء");
   var list=$("q-list");
   if(list&&list.firstChild)list.scrollIntoView({behavior:"smooth",block:"start"});
 });
