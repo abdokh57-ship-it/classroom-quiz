@@ -208,6 +208,30 @@
   /* ---------- student ---------- */
   .code-input{direction:ltr;text-align:center;font-size:2.2rem!important;font-weight:800;letter-spacing:.35em;
     font-family:"Baloo Bhaijaan 2",sans-serif;padding:16px!important}
+  /* both ways in, side by side: scan the code OR type its digits */
+  .join-options{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+  @media(max-width:700px){
+    .join-options{grid-template-columns:1fr;gap:12px;margin-top:12px}
+    .join-option{padding:15px 14px;gap:8px}
+    .join-option .jo-ic{font-size:2.15rem}
+    .join-option h3{font-size:1.32rem}
+    .join-option p{font-size:.97rem;line-height:1.6}
+    .join-option .btn{padding:12px 24px;font-size:1.12rem;min-height:52px}
+    .join-option .code-input{font-size:1.75rem!important;padding:11px!important}
+  }
+  .join-option{background:#f4fbff;border:3.5px solid #d8f0fd;border-radius:24px;padding:22px 18px;
+    display:flex;flex-direction:column;align-items:center;gap:11px}
+  .join-option .jo-ic{font-size:3rem;line-height:1;filter:drop-shadow(0 5px 5px rgba(20,80,130,.25))}
+  .join-option h3{margin:0;font-size:1.55rem;color:#0d4d8f}
+  .join-option p{margin:0;font-weight:600;color:#3d6d99;line-height:1.75}
+  .join-option .code-input{width:100%;max-width:330px}
+  .scan-status{font-size:.99rem;min-height:1.5em}
+  .scan-status.err{color:#a11f1f}
+  #scan-wrap{display:flex;flex-direction:column;align-items:center;gap:11px;width:100%}
+  #scan-video{width:100%;max-width:350px;aspect-ratio:4/3;object-fit:cover;border-radius:18px;
+    border:4px solid #ffd93b;background:#123}
+  .code-or{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.32rem;font-weight:800;
+    color:#0d4d8f;margin:16px 0 0}
   .animals{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:16px}
   @media(max-width:520px){.animals{grid-template-columns:repeat(2,1fr)}}
   .animal{background:#fff;border:4px solid #d8f0fd;border-radius:24px;padding:18px 6px 12px;text-align:center;
@@ -324,7 +348,7 @@
       <button class="role-card role-student" id="go-student">
         <span class="big">🎒</span>
         <h2>أنا الطالب</h2>
-        <p>أدخل رمز الاختبار وأجب عن الأسئلة</p>
+        <p>صوّر الكود أو اكتب أرقام الرمز وأجب عن الأسئلة</p>
       </button>
     </div>
     <p class="home-note" id="home-qr-note">📷 بتصوير الكود يفتح الاختبار عند التلميذ مباشرة ويدخل فيه، أو يكتب الرمز الرقمي.</p>
@@ -494,8 +518,9 @@
     <div class="identity" id="live-identity"></div>
     <div class="live-grid">
       <div class="panel join-card" style="margin-top:0">
-        <p class="scan-txt">رمز دخول التلاميذ</p>
+        <p class="scan-txt">١) صوّر الكود بكاميرا جهازك 📷</p>
         <div id="qr-box" aria-label="كود QR لفتح الاختبار عند التلميذ"></div>
+        <p class="code-or">٢) أو اكتب أرقام الرمز في صفحة الطالب 🔢</p>
         <p class="code-big" id="live-code">------</p>
         <p class="code-lbl" id="qr-hint">يصوّر التلميذ الكود بكاميرا جهازه فيفتح الاختبار عنده مباشرة ويدخل فيه، أو يكتب الرمز في صفحة الطالب</p>
         <p class="live-status waiting" id="live-status" role="status">عم نجهّز الاتصال…</p>
@@ -528,11 +553,30 @@
     <button class="back-btn" data-home>→ رجوع</button>
     <div class="panel center">
       <h2 style="font-size:2rem">🎒 أهلاً بك يا بطل!</h2>
-      <p class="sub" style="font-size:1.1rem">اكتب رمز الاختبار الذي يعرضه المعلّم في صفحة الكود.</p>
-      <input type="text" id="join-code" class="code-input" inputmode="numeric" autocomplete="off"
-             maxlength="6" placeholder="------" aria-label="رمز الاختبار من ستة أرقام">
-      <div class="mt"><button class="btn btn-green" id="join-btn" style="font-size:1.4rem;padding:17px 46px">ادخل الاختبار 🚀</button></div>
-      <div id="join-err"></div>
+      <p class="sub" style="font-size:1.12rem">ادخل الاختبار بإحدى الطريقتين: صوّر الكود الذي يعرضه المعلّم، أو اكتب أرقام الرمز.</p>
+      <div class="join-options">
+        <div class="join-option">
+          <span class="jo-ic" aria-hidden="true">📷</span>
+          <h3>١) تصوير الكود</h3>
+          <p>افتح الكاميرا ووجّهها نحو الكود الذي يعرضه المعلّم في صفحة الكود، وستدخل الاختبار مباشرة.</p>
+          <div id="scan-wrap" class="hidden">
+            <video id="scan-video" playsinline muted aria-label="كاميرا تصوير الكود"></video>
+            <canvas id="scan-canvas" class="hidden" aria-hidden="true"></canvas>
+            <button class="btn btn-ghost" id="scan-cancel">إيقاف الكاميرا ✕</button>
+          </div>
+          <button class="btn btn-blue" id="scan-btn">افتح الكاميرا وصوّر الكود 📷</button>
+          <p class="scan-status" id="scan-status" role="status"></p>
+        </div>
+        <div class="join-option">
+          <span class="jo-ic" aria-hidden="true">🔢</span>
+          <h3>٢) إدخال أرقام الرمز</h3>
+          <p>اكتب الأرقام الستة التي يعرضها المعلّم تحت الكود في صفحة الكود.</p>
+          <input type="text" id="join-code" class="code-input" inputmode="numeric" autocomplete="off"
+                 maxlength="6" placeholder="------" aria-label="رمز الاختبار من ستة أرقام">
+          <button class="btn btn-green" id="join-btn" style="font-size:1.4rem;padding:17px 46px">ادخل الاختبار 🚀</button>
+          <div id="join-err"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1688,9 +1732,101 @@ $("end-quiz").addEventListener("click",function(){
 /* ================= student ================= */
 var student={peer:null,conn:null,quiz:null,idx:0,score:0,animal:"🦁",name:"",mode:"survey",title:"اختبارات بالرمز",answered:false,code:""};
 
+/* ---- student entry, option 1: photograph/scan the teacher's code ---- */
+var scanStream=null,scanTimer=null,scanning=false;
+function ensureJsQR(done){
+  if(typeof jsQR!=="undefined"){done(true);return}
+  loadScriptOnce("https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js",function(){
+    done(typeof jsQR!=="undefined");
+  });
+}
+function scanStatus(msg,isErr){
+  var el=$("scan-status");
+  el.textContent=msg;
+  el.className="scan-status"+(isErr?" err":"");
+}
+function stopScan(){
+  scanning=false;
+  if(scanTimer){clearTimeout(scanTimer);scanTimer=null}
+  if(scanStream){scanStream.getTracks().forEach(function(t){t.stop()});scanStream=null}
+  var v=$("scan-video");
+  if(v){if(v.pause)v.pause();v.srcObject=null}
+  $("scan-wrap").classList.add("hidden");
+  $("scan-btn").classList.remove("hidden");
+}
+function codeFromScanned(text){
+  text=String(text||"").trim();
+  var m=text.match(/[?&]code=(\d{6})(?:\D|$)/);
+  if(m)return m[1];
+  if(/^\d{6}$/.test(text))return text;
+  return "";
+}
+function scanLoop(){
+  if(!scanning)return;
+  var v=$("scan-video");
+  if(v.readyState>=2&&v.videoWidth){
+    var c=$("scan-canvas"),w=640;
+    var h=Math.round(640*v.videoHeight/v.videoWidth)||480;
+    c.width=w;c.height=h;
+    var ctx=c.getContext("2d",{willReadFrequently:true});
+    ctx.drawImage(v,0,0,w,h);
+    try{
+      var img=ctx.getImageData(0,0,w,h);
+      var res=jsQR(img.data,w,h,{inversionAttempts:"dontInvert"});
+      if(res&&res.data){
+        var code=codeFromScanned(res.data);
+        if(code){
+          stopScan();
+          $("join-code").value=code;
+          scanStatus("لقينا الرمز "+code+"! عم ندخّلك الاختبار…");
+          joinQuiz(code);
+          return;
+        }
+        scanStatus("هذا الكود مو كود اختبارنا 😕 صوّر الكود الذي يعرضه المعلّم، أو اكتب أرقام الرمز في الخيار الثاني.",true);
+      }
+    }catch(e){}
+  }
+  scanTimer=setTimeout(scanLoop,140);
+}
+function startScan(){
+  if(scanning)return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    scanStatus("الكاميرا غير متاحة داخل هذه الصفحة. صوّر الكود بكاميرا جهازك من خارج الصفحة فيفتح الاختبار مباشرة، أو اكتب أرقام الرمز في الخيار الثاني.",true);
+    return;
+  }
+  scanStatus("عم نفتح الكاميرا… اسمح باستخدامها إذا طلب جهازك 📷");
+  ensureJsQR(function(ok){
+    if(!ok){
+      scanStatus("تعذّر تحميل قارئ الكود. صوّر الكود بكاميرا جهازك من خارج الصفحة فيفتح الاختبار مباشرة، أو اكتب أرقام الرمز في الخيار الثاني.",true);
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"},audio:false})
+    .then(function(stream){
+      scanStream=stream;scanning=true;
+      var v=$("scan-video");
+      v.srcObject=stream;
+      var p=v.play();if(p&&p.catch)p.catch(function(){});
+      $("scan-wrap").classList.remove("hidden");
+      $("scan-btn").classList.add("hidden");
+      scanStatus("وجّه الكاميرا نحو الكود الذي يعرضه المعلّم… 📷");
+      scanLoop();
+    })
+    .catch(function(){
+      scanStatus("ما قدرنا نفتح الكاميرا (يمكن رفضت الإذن). صوّر الكود بكاميرا جهازك من خارج الصفحة فيفتح الاختبار مباشرة، أو اكتب أرقام الرمز في الخيار الثاني.",true);
+    });
+  });
+}
+$("scan-btn").addEventListener("click",startScan);
+$("scan-cancel").addEventListener("click",function(){
+  stopScan();
+  scanStatus("");
+});
+
+/* ---- student entry, option 2 (and the scanned code): the six digits ---- */
 function joinQuiz(code){
   code=String(code||"").replace(/\D/g,"");
   if(code.length!==6){toast("الرمز ستة أرقام — تأكد منه");return}
+  stopScan();
   student.code=code;student.idx=0;student.score=0;student.quiz=null;student.name="";
   show("screen-animal");
   $("connecting").classList.remove("hidden");
@@ -1898,10 +2034,12 @@ function finishStudentQuiz(){
 }
 
 /* ================= navigation ================= */
-$("go-teacher").addEventListener("click",function(){show("screen-teacher")});
-$("go-student").addEventListener("click",function(){show("screen-join");setTimeout(function(){$("join-code").focus()},80)});
+$("go-teacher").addEventListener("click",function(){stopScan();show("screen-teacher")});
+/* No autofocus on the digits: both entry options stay in view and the
+   student picks — photograph the code, or type its digits. */
+$("go-student").addEventListener("click",function(){show("screen-join")});
 document.querySelectorAll("[data-home]").forEach(function(b){
-  b.addEventListener("click",function(){show("screen-home")});
+  b.addEventListener("click",function(){stopScan();show("screen-home")});
 });
 $("join-btn").addEventListener("click",function(){joinQuiz($("join-code").value)});
 $("join-code").addEventListener("keydown",function(e){if(e.key==="Enter")joinQuiz($("join-code").value)});
