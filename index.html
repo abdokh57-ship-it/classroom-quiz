@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>اختبارات صفية بالرمز</title>
+<title>اختبارات بالرمز</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -136,6 +136,33 @@
   .correct-pick.on{background:#22a84b;border-color:#22a84b;color:#fff}
   .hint{color:#5b84a8;font-size:.95rem;font-weight:500;line-height:1.7}
 
+  /* mode picker + named results + text extraction */
+  .mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:8px 0 4px}
+  @media(max-width:620px){.mode-cards{grid-template-columns:1fr}}
+  .mode-card{background:#f4fbff;border:3.5px solid #d8f0fd;border-radius:22px;padding:16px 15px;
+    text-align:start;color:#173a5e;transition:transform .12s ease;min-height:118px}
+  .mode-card:active{transform:scale(.98)}
+  .mode-card .m-ic{font-size:2.1rem;line-height:1}
+  .mode-card .m-t{display:block;font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.35rem;
+    font-weight:800;color:#0d4d8f;margin:5px 0 3px}
+  .mode-card .m-d{display:block;font-weight:600;color:#3d6d99;line-height:1.65;font-size:.99rem}
+  .mode-card.on{border-color:#ffb703;background:#fff7e0;box-shadow:0 6px 0 #ffb703}
+  .mode-card.on .m-t{color:#8a5a00}
+  #text-input{min-height:230px}
+  .extract-note{background:#fff7e0;border:3px dashed #ffb703;border-radius:18px;padding:12px 15px;
+    font-weight:700;color:#7a4a00;line-height:1.75;margin-top:14px}
+  .named-student{background:#f4fbff;border:3px solid #d8f0fd;border-radius:18px;padding:13px 15px;margin-top:11px}
+  .named-student .ns-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+  .named-student .ns-name{font-family:"Baloo Bhaijaan 2",sans-serif;font-size:1.25rem;font-weight:800;color:#0d4d8f}
+  .named-student .ns-score{font-weight:800;color:#146c31;background:#e2f8e6;border-radius:999px;padding:4px 14px}
+  .named-student .ns-score.pending{color:#7a4a00;background:#fff7e0}
+  .named-student details{margin-top:8px}
+  .named-student summary{cursor:pointer;font-weight:800;color:#1479d6;padding:6px 0}
+  .dq{border-top:2px dashed #d8f0fd;padding:8px 0;line-height:1.7;font-weight:600;color:#3d6d99}
+  .dq .dq-q{color:#173a5e;font-weight:800}
+  .dq.ok .dq-mark{color:#17803a}.dq.bad .dq-mark{color:#d63a3a}.dq.wait .dq-mark{color:#b07d10}
+  .name-input{text-align:center;font-size:1.45rem!important;font-weight:800;padding:16px!important}
+
   /* ---------- teacher live ---------- */
   .live-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
   @media(max-width:820px){.live-grid{grid-template-columns:1fr}}
@@ -258,8 +285,8 @@
   <!-- ===== HOME ===== -->
   <section id="screen-home">
     <div class="hero">
-      <h1>اختبارات <span class="hl">صفّية</span> ممتعة</h1>
-      <p>المعلّم يجهّز الاختبار ويعرض صفحة الكود، والتلاميذ يدخلون بالرمز من أجهزتهم — بلا حسابات وبلا تنزيل.</p>
+      <h1 id="home-title">اختبارات <span class="hl">بالرمز</span></h1>
+      <p>المعلّم يجهّز الاختبار ويعرض صفحة الكود، والتلاميذ يدخلون بالرمز من أجهزتهم — سبر معلومات بحيوان مرح، أو اختبار حقيقي باسم الطالب.</p>
       <div class="hero-animals" aria-hidden="true">🦁🐰🦊🐼🦉</div>
     </div>
     <div class="role-cards">
@@ -271,7 +298,7 @@
       <button class="role-card role-student" id="go-student">
         <span class="big">🎒</span>
         <h2>أنا الطالب</h2>
-        <p>أدخل رمز الاختبار وألعب وأتعلّم</p>
+        <p>أدخل رمز الاختبار وأجب عن الأسئلة</p>
       </button>
     </div>
     <p class="home-note" id="home-qr-note">📷 بتصوير الكود يفتح الاختبار عند التلميذ مباشرة ويدخل فيه، أو يكتب الرمز الرقمي.</p>
@@ -282,7 +309,22 @@
     <button class="back-btn" data-home>→ رجوع</button>
     <div class="panel">
       <h2>👩‍🏫 صفحة المعلّم</h2>
-      <p class="sub">اكتب اسمك واسم المادة، جهّز الأسئلة، ثم ابدأ الاختبار لتفتح صفحة الكود على الشاشة.</p>
+      <p class="sub">اختر عنوان الاختبار ونوعه، اكتب اسمك واسم المادة، جهّز الأسئلة، ثم ابدأ لتفتح صفحة الكود على الشاشة.</p>
+      <label class="fld" for="t-title">عنوان الاختبار (قابل للتعديل، ويظهر للتلاميذ)</label>
+      <input type="text" id="t-title" value="اختبارات بالرمز" maxlength="60" aria-label="عنوان الاختبار">
+      <p class="sel-lbl">نوع الاختبار</p>
+      <div class="mode-cards" role="radiogroup" aria-label="نوع الاختبار">
+        <button class="mode-card on" id="mode-survey" role="radio" aria-checked="true">
+          <span class="m-ic">🐾</span>
+          <span class="m-t">سبر معلومات</span>
+          <span class="m-d">يختار كل طالب حيواناً يرافقه بدل اسمه، بلا أسماء وبلا ترتيب — لقياس فهم التلاميذ بسرعة ومرح.</span>
+        </button>
+        <button class="mode-card" id="mode-exam" role="radio" aria-checked="false">
+          <span class="m-ic">📝</span>
+          <span class="m-t">اختبار حقيقي</span>
+          <span class="m-d">يكتب كل طالب اسمه بنفسه في صفحته بدل اختيار حيوان، وتظهر عندك النتائج بالاسم والدرجة وتفاصيل كل سؤال.</span>
+        </button>
+      </div>
       <div class="grid2">
         <div>
           <label class="fld" for="t-name">اسم المعلّم</label>
@@ -293,10 +335,11 @@
           <input type="text" id="t-subject" placeholder="مثال: اللغة العربية — الحروف" maxlength="60">
         </div>
       </div>
-      <div class="identity" id="t-identity">✏️ اختبارك سيظهر للتلاميذ باسمك واسم المادة</div>
+      <div class="identity" id="t-identity">✏️ اختبارك سيظهر للتلاميذ بعنوانه واسمك واسم المادة</div>
 
       <div class="tabs" role="tablist">
         <button class="tab on" data-tab="topic">📚 من موضوع</button>
+        <button class="tab" data-tab="text">📖 من نص أو فصل</button>
         <button class="tab" data-tab="paste">📋 لصق أسئلة</button>
         <button class="tab" data-tab="manual">✍️ كتابة سؤال</button>
         <button class="tab" data-tab="demo">⭐ اختبار جاهز</button>
@@ -333,6 +376,31 @@
         <p class="hint">العمر يضبط عدد الإجابات وصعوبة الاختيار من بنك الموضوع، وبإمكانك تغيير عدد الإجابات بنفسك. إذا طلبت أسئلة أكثر مما في بنك الموضوع نكمل من بقية المواضيع ونخبرك. وكل سؤال قابل للتعديل والحذف وإضافة إجابات أو حذفها (من إجابتين إلى 6) قبل البدء.</p>
       </div>
 
+      <div id="tab-text" class="hidden">
+        <label class="fld" for="text-input">الصق النص أو فصل الكتاب هنا:</label>
+        <textarea id="text-input" aria-label="النص أو فصل الكتاب" placeholder="الصق فقرات النص أو الفصل كاملة… كلما كان النص أطول وأوضح، كانت الأسئلة المستخرجة أفضل."></textarea>
+        <p class="sel-lbl">عدد الأسئلة المستخرجة</p>
+        <div class="chips" id="text-count-chips">
+          <button class="chip" data-text-count="4">4</button>
+          <button class="chip" data-text-count="6">6</button>
+          <button class="chip on" data-text-count="8">8</button>
+          <button class="chip" data-text-count="10">10</button>
+          <button class="chip" data-text-count="15">15</button>
+          <button class="chip" data-text-count="20">20</button>
+        </div>
+        <p class="sel-lbl">عدد الإجابات في كل سؤال</p>
+        <div class="chips" id="text-opts-chips">
+          <button class="chip" data-text-opts="2">إجابتان</button>
+          <button class="chip" data-text-opts="3">3 إجابات</button>
+          <button class="chip on" data-text-opts="4">4 إجابات</button>
+          <button class="chip" data-text-opts="5">5 إجابات</button>
+          <button class="chip" data-text-opts="6">6 إجابات</button>
+        </div>
+        <button class="btn btn-blue" id="text-gen">استخرج الأسئلة آلياً ✨</button>
+        <button class="btn btn-ghost" id="text-example">املأ بنص تجريبي لأجرّب</button>
+        <div class="extract-note">الاستخراج آلي من جمل النص وكلماته المفتاحية: أسئلة إكمال فراغ وأسئلة تعريف بالمصطلحات، وخيارات خاطئة من كلمات النص نفسه. راجع كل سؤال وجوابه الصحيح في بطاقات المراجعة تحت، وعدّل أو احذف ما لا يناسبك قبل البدء.</div>
+      </div>
+
       <div id="tab-paste" class="hidden">
         <label class="fld" for="paste-input">الصق أسئلتك، كل سؤال في سطر (بلا حدّ لعدد الأسئلة):</label>
         <textarea id="paste-input" placeholder="ما لون السماء؟ | أزرق | أحمر، أخضر، أصفر&#10;كم عدد أيام الأسبوع؟ | ٥ | ٦ | ٧ | ٨ | ٩ | 3"></textarea>
@@ -356,7 +424,7 @@
       </div>
 
       <div id="tab-demo" class="hidden">
-        <p class="hint" style="font-size:1.05rem">اختبار جاهز عن الحروف والحيوانات للتجربة الفورية مع الصف. اختر عدد أسئلته:</p>
+        <p class="hint" style="font-size:1.05rem">اختبار جاهز عن الحروف والحيوانات للتجربة الفورية مع التلاميذ. اختر عدد أسئلته:</p>
         <div class="chips" id="demo-count-chips">
           <button class="chip" data-demo-count="4">4 أسئلة</button>
           <button class="chip on" data-demo-count="8">8 أسئلة</button>
@@ -367,7 +435,7 @@
       </div>
 
       <div id="tab-saved" class="hidden">
-        <p class="hint" style="font-size:1.05rem">احفظ اختبارك الحالي (الاسم والمادة والأسئلة بإجاباتها) ملفاً عندك، وافتحه في أي وقت لتعيد استخدامه كما هو أو تعدّله.</p>
+        <p class="hint" style="font-size:1.05rem">احفظ اختبارك الحالي (العنوان والنوع والاسم والمادة والأسئلة بإجاباتها) ملفاً عندك، وافتحه في أي وقت لتعيد استخدامه كما هو أو تعدّله.</p>
         <div class="opt-tools">
           <button class="btn btn-green" id="save-quiz">💾 حفظ نسخة من الاختبار</button>
           <button class="btn btn-ghost" id="copy-quiz">نسخ الاختبار كنص 📋</button>
@@ -396,7 +464,7 @@
   <!-- ===== TEACHER LIVE ===== -->
   <section id="screen-live" class="hidden">
     <h2 class="code-page-title">📷 صفحة الكود</h2>
-    <p class="code-page-sub">اعرض هذه الصفحة على الشاشة، وخَلِّها مفتوحة طوال الاختبار.</p>
+    <p class="code-page-sub" id="live-mode-note">اعرض هذه الصفحة على الشاشة، وخَلِّها مفتوحة طوال الاختبار.</p>
     <div class="identity" id="live-identity"></div>
     <div class="live-grid">
       <div class="panel join-card" style="margin-top:0">
@@ -418,6 +486,7 @@
           </div>
           <div class="student-chips" id="student-chips"></div>
           <p class="empty-note" id="no-students">ما دخل حدا لسّا… اعرض صفحة الكود على الشاشة وخَلِّ التلاميذ يكتبوا الرمز في صفحة الطالب.</p>
+          <div id="named-results" class="hidden"></div>
         </div>
         <div class="panel">
           <h2>كل سؤال كيف مشي؟</h2>
@@ -450,11 +519,21 @@
         <p class="sub" id="connecting-sub">لحظة صغيرة يا بطل ⏳</p>
         <div id="connect-err"></div>
       </div>
-      <div id="pick-animal" class="hidden">
+      <div id="pick-identity" class="hidden">
         <div class="identity" id="student-identity"></div>
-        <h2 style="font-size:1.9rem">اختر صديقك الحيوان 🐾</h2>
-        <p class="sub">هو سيرافقك في الاختبار بدل اسمك</p>
-        <div class="animals" id="animals"></div>
+        <div id="pick-animal" class="hidden">
+          <h2 style="font-size:1.9rem">اختر صديقك الحيوان 🐾</h2>
+          <p class="sub">هو سيرافقك في سبر المعلومات بدل اسمك</p>
+          <div class="animals" id="animals"></div>
+        </div>
+        <div id="pick-name" class="hidden">
+          <h2 style="font-size:1.9rem">اكتب اسمك 📝</h2>
+          <p class="sub">هذا اختبار حقيقي: سيظهر اسمك ونتيجتك عند المعلّم</p>
+          <input type="text" id="student-name" class="name-input" maxlength="40"
+                 placeholder="اسمك الكامل" aria-label="اسم الطالب" autocomplete="name">
+          <div class="mt"><button class="btn btn-green" id="name-start" style="font-size:1.35rem;padding:16px 42px">ابدأ الاختبار 🚀</button></div>
+          <div id="name-err"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -596,14 +675,47 @@ var TRYAGAIN=["محاولة جميلة! 💪","قريب جداً! انظر إل�
 /* ================= teacher state ================= */
 var questions=[];
 var teacher={peer:null,code:"",students:{},order:[]};
-
-function identityText(name,subject){
-  return "👩‍🏫 "+(name||"المعلّم")+"  •  📚 "+(subject||"اختبار صفّي");
+var DEFAULT_TITLE="اختبارات بالرمز";
+var quizMode="survey"; /* "survey" = سبر معلومات بالحيوان، "exam" = اختبار حقيقي بالاسم */
+function currentTitle(){
+  var el=$("t-title");
+  return (el&&el.value.trim())||DEFAULT_TITLE;
+}
+function modeLabel(mode){return mode==="exam"?"📝 اختبار حقيقي":"🐾 سبر معلومات"}
+function renderHomeTitle(title){
+  title=title||currentTitle();
+  var words=title.split(/\s+/).filter(Boolean);
+  var box=$("home-title");
+  if(words.length>1){
+    box.innerHTML=esc(words.slice(0,-1).join(" "))+' <span class="hl">'+esc(words[words.length-1])+"</span>";
+  }else{box.textContent=title}
+  document.title=title;
+}
+function identityText(title,name,subject,mode){
+  return "📌 "+(title||DEFAULT_TITLE)+"  •  👩‍🏫 "+(name||"المعلّم")+
+    "  •  📚 "+(subject||"اختبار")+"  •  "+modeLabel(mode||quizMode);
 }
 function refreshIdentity(){
   var n=$("t-name").value.trim(),s=$("t-subject").value.trim();
-  $("t-identity").textContent=(n||s)?identityText(n,s):"✏️ اختبارك سيظهر للتلاميذ باسمك واسم المادة";
+  renderHomeTitle();
+  $("t-identity").textContent=(n||s)?identityText(currentTitle(),n,s,quizMode)
+    :"📌 "+currentTitle()+"  •  "+modeLabel(quizMode)+"  •  ✏️ اكتب اسمك واسم المادة ليظهرا للتلاميذ";
 }
+function setMode(mode){
+  quizMode=(mode==="exam")?"exam":"survey";
+  var survey=$("mode-survey"),exam=$("mode-exam");
+  survey.classList.toggle("on",quizMode==="survey");
+  exam.classList.toggle("on",quizMode==="exam");
+  survey.setAttribute("aria-checked",quizMode==="survey"?"true":"false");
+  exam.setAttribute("aria-checked",quizMode==="exam"?"true":"false");
+  $("start-quiz").textContent=quizMode==="exam"
+    ?"🚀 ابدأ الاختبار الحقيقي وافتح صفحة الكود"
+    :"🚀 ابدأ سبر المعلومات وافتح صفحة الكود";
+  refreshIdentity();
+}
+$("mode-survey").addEventListener("click",function(){setMode("survey")});
+$("mode-exam").addEventListener("click",function(){setMode("exam")});
+$("t-title").addEventListener("input",refreshIdentity);
 $("t-name").addEventListener("input",refreshIdentity);
 $("t-subject").addEventListener("input",refreshIdentity);
 
@@ -669,7 +781,7 @@ document.querySelectorAll(".tab").forEach(function(tab){
   tab.addEventListener("click",function(){
     document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("on")});
     tab.classList.add("on");
-    ["topic","paste","manual","demo","saved"].forEach(function(k){
+    ["topic","text","paste","manual","demo","saved"].forEach(function(k){
       $("tab-"+k).classList.toggle("hidden",k!==tab.getAttribute("data-tab"))});
   });
 });
@@ -686,7 +798,7 @@ Object.keys(BANK).forEach(function(name){
   chipsBox.appendChild(c);
 });
 /* teacher option selectors: age, question count, answers per question */
-var genOpts={age:"7-9",count:8,opts:4,demoCount:8};
+var genOpts={age:"7-9",count:8,opts:4,demoCount:8,textCount:8,textOpts:4};
 function chipGroup(boxId,attr,apply){
   var box=$(boxId);if(!box)return;
   box.querySelectorAll(".chip").forEach(function(c){
@@ -710,6 +822,8 @@ chipGroup("age-chips","data-age",function(v){
 chipGroup("count-chips","data-count",function(v){genOpts.count=parseInt(v,10)});
 chipGroup("opts-chips","data-opts",function(v){genOpts.opts=parseInt(v,10)});
 chipGroup("demo-count-chips","data-demo-count",function(v){genOpts.demoCount=parseInt(v,10)});
+chipGroup("text-count-chips","data-text-count",function(v){genOpts.textCount=parseInt(v,10)});
+chipGroup("text-opts-chips","data-text-opts",function(v){genOpts.textOpts=parseInt(v,10)});
 
 $("topic-gen").addEventListener("click",function(){
   var topic=$("topic-input").value.trim();
@@ -800,6 +914,289 @@ $("paste-gen").addEventListener("click",function(){
     (r.trimmed?"، وقصصنا إجابات "+r.trimmed+" سؤالاً إلى 6 كحد أقصى":""));
 });
 
+/* ================= from text / book chapter =================
+   Automatic client-side extraction (no external service): sentences are
+   parsed, key terms are ranked by repetition and definition patterns,
+   and questions are built as definition questions and cloze
+   (fill-the-blank) questions with distractors drawn from other key
+   terms in the same text. Everything lands in the review cards so the
+   teacher checks and edits before starting. */
+/* TEXT-EXTRACT-START */
+var TEXT_STOP={};
+("في من إلى على عن أن إن ما لا لم لن هو هي كان كانت يكون تكون هذا هذه ذلك تلك الذي التي مع عند لدى بين بعد قبل فوق تحت ثم أو و يا أي كل بعض غير له لها به بها فيه فيها منه منها عليه عليها يتم تم قد لقد كما لكن بل حتى إذا عندما حيث لأن كي لكي سوف ليس ليست أصبح ظل أحد إحدى نفس ذات نحو ضمن خلال عبر أمام خلف دون أنا نحن أنت أنتم هم هن وهو وهي فهو فهي التي الذي اللواتي الذين ماذا متى أين كيف لماذا كم هل أما إما سواء لدى لديه لديها منهما فيهما عليهما إليه إليها عنه عنها بهما لهما كانوا يكونوا تكونوا ذو ذات أولى آخر أخرى أيّاً أيضاً فقط جداً كثيراً قليلاً دائماً أبداً غالباً أحياناً الآن اليوم غداً أمس هنا هناك هنالك فوق تحت يمين شمال داخل خارج لدى بينهما حول ضد لدى لدى فصل درس صفحة نشاط سؤال أسئلة مثال أمثلة ملاحظة تنبيه هدف أهداف مقدمة خاتمة")
+ .split(/\s+/).forEach(function(w){TEXT_STOP[w]=1});
+function textCleanWord(w){
+  return String(w||"").replace(/[ً-ٰٟـ]/g,"").replace(/[^؀-ۿA-Za-z0-9]/g,"");
+}
+function textWords(sentence){
+  return String(sentence||"").split(/\s+/).map(textCleanWord).filter(Boolean);
+}
+function textBase(w){
+  var b=w;
+  if(b.length>5&&b.indexOf("وال")===0)b=b.slice(1);
+  if(b.length>4&&b.indexOf("ال")===0)b=b.slice(2);
+  return b;
+}
+function textDisplay(w){
+  return (w.length>5&&w.indexOf("وال")===0)?w.slice(1):w;
+}
+function textSentences(text){
+  var raw=String(text||"").replace(/\r/g,"").split(/[.!؟?؛;\n]+/);
+  var out=[];
+  raw.forEach(function(part){
+    var s=part.replace(/^[\s\-–—•*·\d٠-٩]+[.)\-–—:]?\s*/,"").trim();
+    var words=textWords(s);
+    if(words.length>=4&&words.length<=30)out.push(s);
+  });
+  return out;
+}
+function textIsCandidate(w){
+  if(!w||w.length<3)return false;
+  if(/^\d+$/.test(w))return false;
+  if(TEXT_STOP[w]||TEXT_STOP[textBase(w)])return false;
+  return true;
+}
+function textTermPool(sentences,fullText,defs){
+  var freq={},surface={},quoted={};
+  var qm=String(fullText||"").match(/«([^»]{2,40})»|"([^"]{2,40})"/g)||[];
+  qm.forEach(function(m){
+    var t=textCleanWord(m.replace(/[«»"]/g,"").trim().split(/\s+/)[0]);
+    if(t)quoted[textBase(t)]=1;
+  });
+  var defBases={};
+  (defs||[]).forEach(function(d){
+    textWords(d.term).forEach(function(w){defBases[textBase(w)]=1});
+  });
+  sentences.forEach(function(s){
+    textWords(s).forEach(function(w){
+      if(!textIsCandidate(w))return;
+      var b=textBase(w),disp=textDisplay(w);
+      freq[b]=(freq[b]||0)+1;
+      if(!surface[b]||(disp.indexOf("ال")===0&&surface[b].indexOf("ال")!==0))surface[b]=disp;
+    });
+  });
+  var pool=Object.keys(freq).map(function(b){
+    var w=surface[b];
+    var score=freq[b]*3+Math.min(w.length,10)*0.35+(quoted[b]?6:0)+
+      (defBases[b]?5:0)+(w.indexOf("ال")===0?1.2:0);
+    return{base:b,word:w,freq:freq[b],score:score,strong:freq[b]>=2||quoted[b]||defBases[b]};
+  });
+  pool.sort(function(a,b){return b.score-a.score});
+  var strong=pool.filter(function(t){return t.strong});
+  /* prefer repeated / defined / quoted terms; only fall back to one-off
+     long words when the text is too thin to fill the options */
+  var chosen=strong.length>=12?strong:pool.filter(function(t){
+    return t.strong||t.word.length>=6});
+  return chosen.slice(0,48);
+}
+function textDefinitions(sentences){
+  var defs=[],seen={};
+  function add(term,definition,sentence){
+    term=String(term||"").trim().replace(/^[،,:؛\s]+|[،,:؛\s]+$/g,"");
+    definition=String(definition||"").trim().replace(/^[،,:؛\s]+|[،,:؛\s]+$/g,"");
+    var tw=textWords(term),dw=textWords(definition);
+    if(!tw.length||tw.length>4||dw.length<2||dw.length>18)return;
+    if(!textIsCandidate(textCleanWord(tw[tw.length-1])))return;
+    var key=textBase(textCleanWord(tw.join(" ")));
+    if(seen[key])return;seen[key]=1;
+    defs.push({term:term,definition:definition,sentence:sentence});
+  }
+  sentences.forEach(function(s){
+    var m;
+    if((m=s.match(/^(.{2,42}?)\s+(?:هو|هي)\s+(.+)$/)))add(m[1],m[2],s);
+    else if((m=s.match(/^(.{2,42}?)\s+(?:عبارة عن|يعني|تعني)\s+(.+)$/)))add(m[1],m[2],s);
+    else if((m=s.match(/(?:يُسمى|يسمى|تُسمى|تسمى|يطلق على|تطلق على)\s+(?:هذه العملية|هذا|هذه)?\s*(?:بـ?|ال)?([؀-ۿ]{3,20})\s*$/)))
+      add(m[1],"ما ورد في النص: "+s,s);
+    else if((m=s.match(/^(?:يقصد بـ|المقصود بـ)\s*([؀-ۿ\s]{2,30}?)\s+(?:هو|هي)\s+(.+)$/)))add(m[1],m[2],s);
+  });
+  return defs;
+}
+function textBlankOut(sentence,word){
+  var parts=String(sentence).split(/(\s+)/),done=false;
+  for(var i=0;i<parts.length;i++){
+    if(done)break;
+    if(/^\s+$/.test(parts[i]))continue;
+    if(textCleanWord(parts[i])===word){
+      parts[i]=parts[i].replace(word,"______");done=true;
+    }
+  }
+  return done?parts.join(""):null;
+}
+function textOptions(correct,distractors,n,seed){
+  var seen={},opts=[];
+  seen[String(correct).trim()]=1;
+  distractors.forEach(function(d){
+    d=String(d||"").trim();
+    if(d&&!seen[d]&&opts.length<n-1){seen[d]=1;opts.push(d)}
+  });
+  if(opts.length<n-1)return null;
+  var pos=((seed%n)+n)%n;
+  opts.splice(pos,0,String(correct).trim());
+  return{options:opts,correct:pos};
+}
+function extractQuestionsFromText(text,wantCount,wantOpts){
+  var sentences=textSentences(text);
+  var defs=textDefinitions(sentences);
+  var pool=textTermPool(sentences,text,defs);
+  var poolWords=pool.map(function(t){return t.word});
+  function termDistractors(correct,context){
+    var cb=textBase(textCleanWord(correct));
+    var inContext={};
+    textWords(context||"").forEach(function(w){inContext[textBase(w)]=1});
+    var correctDefinite=String(correct).indexOf("ال")===0;
+    return shuffled(poolWords.filter(function(w){
+      var wb=textBase(w);
+      /* near-synonyms of the correct term (الماء/المياه) would make a
+         second right answer, so they never serve as distractors */
+      var nearSyn=wb.indexOf(cb)===0||cb.indexOf(wb)===0||
+        (wb.length>=3&&cb.length>=3&&wb.slice(0,3)===cb.slice(0,3));
+      return wb!==cb&&!nearSyn&&!inContext[wb]&&
+        w.indexOf(correct)<0&&correct.indexOf(w)<0;
+    })).sort(function(a,b){
+      var da=(a.indexOf("ال")===0)===correctDefinite?0:1;
+      var db=(b.indexOf("ال")===0)===correctDefinite?0:1;
+      if(da!==db)return da-db;
+      return Math.abs(a.length-correct.length)-Math.abs(b.length-correct.length);
+    });
+  }
+  var defQs=[],clozeQs=[],numQs=[],seenQ={};
+  function push(list,q,correct,distractors){
+    if(!q||seenQ[q])return false;
+    var built=textOptions(correct,distractors,wantOpts,list.length+defQs.length+clozeQs.length+numQs.length);
+    if(!built)return false;
+    seenQ[q]=1;
+    list.push({q:q,options:built.options,correct:built.correct});
+    return true;
+  }
+  /* definition questions, alternating direction */
+  defs.forEach(function(d,i){
+    if(d.definition.indexOf("ما ورد في النص")===0){
+      push(defQs,"ما المصطلح الذي ورد في النص لهذه العملية؟ «"+d.sentence.replace(d.term,"______")+"»",
+        d.term,termDistractors(d.term,d.sentence));
+    }else if(i%2===0){
+      var others=defs.filter(function(o){return o!==d&&o.definition.indexOf("ما ورد")!==0})
+        .map(function(o){return o.definition});
+      /* not enough other definitions for the chosen option count:
+         ask for the term instead, distractors come from the term pool */
+      if(!push(defQs,"ما المقصود بـ«"+d.term+"» وفق النص؟",d.definition,shuffled(others)))
+        push(defQs,"ما المصطلح الذي يعني: "+d.definition+"؟",d.term,termDistractors(d.term,d.definition));
+    }else{
+      push(defQs,"ما المصطلح الذي يعني: "+d.definition+"؟",d.term,termDistractors(d.term,d.definition));
+    }
+  });
+  /* cloze questions: every (sentence, key term) pair is a candidate,
+     chosen greedily for variety — one per sentence, and the same
+     correct term at most twice before others get their turn */
+  var defSentences={};
+  defs.forEach(function(d){defSentences[d.sentence]=1});
+  var clozeCands=[];
+  sentences.forEach(function(s,si){
+    var words=textWords(s);
+    if(words.length<5||words.length>24)return;
+    var inSentence={};
+    words.forEach(function(w,wi){
+      if(wi===0)return;
+      for(var i=0;i<pool.length;i++){
+        if(pool[i].word===w&&!inSentence[pool[i].base]&&
+           !(w.charAt(0)==="و"&&w.indexOf("وال")!==0)){
+          inSentence[pool[i].base]=1;
+          var score=pool[i].score+(words.length>=6&&words.length<=22?4:0)-
+            (defSentences[s]?7:0);
+          clozeCands.push({s:s,si:si,term:pool[i],score:score});
+          break;
+        }
+      }
+    });
+  });
+  clozeCands.sort(function(a,b){return b.score-a.score});
+  var usedSentence={},termUse={};
+  [1,2,3,99].forEach(function(cap){
+    clozeCands.forEach(function(c){
+      if(usedSentence[c.si])return;
+      if((termUse[c.term.base]||0)>=cap)return;
+      var blanked=textBlankOut(c.s,c.term.word);
+      if(!blanked)return;
+      if(push(clozeQs,"أكمل الفراغ وفق النص: "+blanked,c.term.word,
+              termDistractors(c.term.word,c.s))){
+        usedSentence[c.si]=1;
+        termUse[c.term.base]=(termUse[c.term.base]||0)+1;
+      }
+    });
+  });
+  /* number cloze questions */
+  sentences.forEach(function(s){
+    var m=s.match(/[0-9٠-٩]+/);
+    if(!m)return;
+    var numStr=m[0];
+    var arabic=/[٠-٩]/.test(numStr);
+    var val=parseInt(numStr.replace(/[٠-٩]/g,function(c){return "٠١٢٣٤٥٦٧٨٩".indexOf(c)}),10);
+    if(isNaN(val))return;
+    function fmt(v){
+      var str=String(v);
+      return arabic?str.replace(/\d/g,function(c){return "٠١٢٣٤٥٦٧٨٩"[+c]}):str;
+    }
+    var cands=[val+1,val-1,val+2,val*2,val+10,val-2].filter(function(v){return v>=0&&v!==val});
+    push(numQs,"أكمل الفراغ وفق النص: "+s.replace(numStr,"______"),
+      numStr,shuffled(cands).map(fmt));
+  });
+  /* interleave types so the set is varied */
+  var lists=[defQs,clozeQs,numQs],all=[],added=true;
+  while(added){
+    added=false;
+    lists.forEach(function(list){
+      if(list.length){all.push(list.shift());added=true}
+    });
+  }
+  return{questions:all.slice(0,wantCount),available:all.length,
+    sentences:sentences.length,terms:pool.length,definitions:defs.length};
+}
+/* TEXT-EXTRACT-END */
+var TEXT_EXAMPLE=
+"دورة الماء في الطبيعة\n"+
+"التبخر هو تحول الماء السائل إلى بخار بفعل حرارة الشمس. "+
+"تصعد حرارة الشمس إلى سطح البحار والأنهار والبحيرات فتسخن الماء. "+
+"التكاثف هو تحول بخار الماء إلى قطرات صغيرة عندما يبرد الهواء في الأعلى. "+
+"تتجمع قطرات الماء الصغيرة في السماء وتكوّن الغيوم البيضاء. "+
+"الهطول هو نزول الماء من الغيوم إلى الأرض على شكل مطر أو ثلج. "+
+"يسقط المطر على الجبال والسهول فيسقي النباتات والأشجار. "+
+"التجمع هو تجمع مياه الأمطار في الأنهار والبحيرات والمياه الجوفية تحت الأرض. "+
+"تشرب النباتات الماء من التربة وتمتصه الجذور العميقة. "+
+"يحتاج الإنسان إلى الماء النظيف للشرب والزراعة والصناعة. "+
+"تغطي البحار والمحيطات مساحة كبيرة من سطح الأرض. "+
+"عندما تنخفض حرارة الهواء في الشتاء يتجمد الماء ويتحول إلى ثلج. "+
+"تذوب الثلوج في الربيع وتجري المياه في الأنهار من جديد. "+
+"تحمل الرياح الغيوم من مكان إلى مكان آخر بعيد. "+
+"تحافظ دورة الماء على توازن الطبيعة وتجدد مصادر الماء العذب.";
+$("text-example").addEventListener("click",function(){
+  $("text-input").value=TEXT_EXAMPLE;
+  toast("ملأنا نصاً تجريبياً عن دورة الماء — اضغط «استخرج الأسئلة آلياً»");
+});
+$("text-gen").addEventListener("click",function(){
+  var text=$("text-input").value.trim();
+  var words=textWords(text);
+  if(words.length<40){
+    toast("النص قصير جداً للاستخراج — الصق فقرات أطول (٤٠ كلمة على الأقل، والأفضل فصل كامل)");
+    return;
+  }
+  var r=extractQuestionsFromText(text,genOpts.textCount,genOpts.textOpts);
+  if(!r.questions.length){
+    toast("ما قدرنا نستخرج أسئلة من هذا النص — جرّب نصاً بجمل كاملة وكلمات مفتاحية متكررة");
+    return;
+  }
+  questions=r.questions;
+  var firstLine=text.split("\n")[0].trim();
+  if(!$("t-subject").value.trim()&&firstLine&&textWords(firstLine).length<=6){
+    $("t-subject").value=firstLine;refreshIdentity();
+  }
+  renderQuestions();
+  toast("استخرجنا "+r.questions.length+" سؤالاً من النص ("+r.sentences+" جملة، "+r.terms+" كلمة مفتاحية)"+
+    (r.questions.length<genOpts.textCount?" — النص لم يكفِ لـ"+genOpts.textCount+" سؤالاً، فأضف فقرات أخرى إن أردت المزيد":"")+
+    " — راجع كل سؤال وجوابه الصحيح وعدّله قبل البدء");
+  var list=$("q-list");
+  if(list&&list.firstChild)list.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+
 /* manual: 2-6 answers, add/remove freely */
 var manualCorrect=0;
 var manualOpts=["","","",""];
@@ -889,14 +1286,14 @@ function quizAsText(){
   }).join("\n");
 }
 function currentQuizData(){
-  return{app:"اختبارات صفية بالرمز",version:1,
+  return{app:"اختبارات بالرمز",version:2,title:currentTitle(),mode:quizMode,
     teacher:$("t-name").value.trim(),subject:$("t-subject").value.trim(),
     questions:questions.map(function(it){
       return{q:it.q,options:it.options.slice(),correct:it.correct}})};
 }
 $("save-quiz").addEventListener("click",function(){
   if(!questions.length){toast("ما في أسئلة لحفظها بعد — جهّز الاختبار أولاً");return}
-  var name=($("t-subject").value.trim()||"اختبار-صفي").replace(/[\\/:*?"<>|]/g,"-");
+  var name=($("t-subject").value.trim()||currentTitle()||"اختبار").replace(/[\\/:*?"<>|]/g,"-");
   var blob=new Blob([JSON.stringify(currentQuizData(),null,2)],{type:"application/json"});
   var a=document.createElement("a");
   a.href=URL.createObjectURL(blob);a.download=name+".json";
@@ -933,8 +1330,10 @@ $("open-quiz-file").addEventListener("change",function(){
       });
       if(!qs.length)throw new Error("empty");
       questions=qs;
+      if(data.title)$("t-title").value=String(data.title);
       if(data.teacher)$("t-name").value=String(data.teacher);
       if(data.subject)$("t-subject").value=String(data.subject);
+      setMode(data.mode==="exam"?"exam":"survey");
       refreshIdentity();renderQuestions();
       toast("فُتح الاختبار المحفوظ: "+qs.length+" سؤالاً 📂 راجعه وابدأ متى شئت");
     }catch(e){
@@ -1042,7 +1441,10 @@ function drawQR(){
 
 function showCodePage(){
   show("screen-live");
-  $("live-identity").textContent=identityText($("t-name").value.trim(),$("t-subject").value.trim());
+  $("live-identity").textContent=identityText(currentTitle(),$("t-name").value.trim(),$("t-subject").value.trim(),quizMode);
+  $("live-mode-note").textContent=quizMode==="exam"
+    ?"📝 اختبار حقيقي: كل طالب يكتب اسمه بنفسه، وتظهر النتائج عندك بالاسم والدرجة. اعرض الصفحة وخَلِّها مفتوحة طوال الاختبار."
+    :"🐾 سبر معلومات: كل طالب يختار حيواناً بدل اسمه، بلا أسماء وبلا ترتيب. اعرض الصفحة وخَلِّها مفتوحة طوال الاختبار.";
   $("live-code").textContent=teacher.code;
   drawQR();
   renderResults();
@@ -1134,17 +1536,21 @@ $("retry-host").addEventListener("click",function(){
 function handleStudentConn(conn){
   var sid=conn.peer;
   conn.on("open",function(){
-    teacher.students[sid]={animal:null,answers:{},finished:false,score:0,conn:conn};
+    teacher.students[sid]={animal:null,name:"",answers:{},finished:false,score:0,conn:conn};
     if(teacher.order.indexOf(sid)<0)teacher.order.push(sid);
     conn.send({type:"quiz",
+      title:currentTitle(),mode:quizMode,
       teacher:$("t-name").value.trim()||"المعلّم",
-      subject:$("t-subject").value.trim()||"اختبار صفّي",
+      subject:$("t-subject").value.trim()||"اختبار",
       questions:questions.map(function(it){return{q:it.q,options:it.options}})});
     renderResults();
   });
   conn.on("data",function(msg){
     var st=teacher.students[sid];if(!st||!msg)return;
     if(msg.type==="animal"){st.animal=msg.animal}
+    else if(msg.type==="identity"||msg.type==="name"){
+      st.name=String(msg.name||"").trim().slice(0,40);
+    }
     else if(msg.type==="answer"){
       var qi=msg.q,choice=msg.choice;
       if(questions[qi]&&st.answers[qi]===undefined){
@@ -1176,9 +1582,50 @@ function renderResults(){
     var answered=Object.keys(st.answers).length;
     var c=document.createElement("span");
     c.className="stu"+(st.finished?" done":"");
-    c.textContent=(st.animal||"🐾")+" "+answered+"/"+questions.length+(st.finished?" ✓ ⭐"+st.score:"");
+    if(quizMode==="exam"){
+      c.textContent="📝 "+(st.name||"طالب لم يكتب اسمه بعد")+"  "+answered+"/"+questions.length+
+        (st.finished?" ✓ ⭐ "+st.score+"/"+questions.length:"");
+    }else{
+      c.textContent=(st.animal||"🐾")+" "+answered+"/"+questions.length+(st.finished?" ✓ ⭐"+st.score:"");
+    }
     chips.appendChild(c);
   });
+  /* exam mode: every student by name, with score and per-question detail,
+     in join order (no ranking) */
+  var named=$("named-results");
+  if(quizMode!=="exam"||!ids.length){
+    named.classList.add("hidden");named.innerHTML="";
+  }else{
+    named.classList.remove("hidden");named.innerHTML="";
+    var head=document.createElement("h3");
+    head.className="font-display";
+    head.style.cssText="color:#0d4d8f;font-size:1.3rem;margin:20px 0 2px";
+    head.textContent="نتائج الطلاب بالاسم 📝";
+    named.appendChild(head);
+    ids.forEach(function(id){
+      var st=teacher.students[id];
+      var answered=Object.keys(st.answers).length;
+      var pct=questions.length?Math.round(st.score/questions.length*100):0;
+      var card=document.createElement("div");card.className="named-student";
+      var detail=questions.map(function(it,qi){
+        var a=st.answers[qi];
+        if(!a)return '<div class="dq wait"><span class="dq-mark">…</span> <span class="dq-q">'+
+          (qi+1)+". "+esc(it.q)+'</span><br>لم يجب بعد — الجواب الصحيح: '+esc(it.options[it.correct])+"</div>";
+        if(a.ok)return '<div class="dq ok"><span class="dq-mark">✓ صح</span> <span class="dq-q">'+
+          (qi+1)+". "+esc(it.q)+'</span><br>إجابته: '+esc(it.options[a.choice])+"</div>";
+        return '<div class="dq bad"><span class="dq-mark">✕ خطأ</span> <span class="dq-q">'+
+          (qi+1)+". "+esc(it.q)+'</span><br>إجابته: '+esc(it.options[a.choice])+
+          ' — الجواب الصحيح: '+esc(it.options[it.correct])+"</div>";
+      }).join("");
+      card.innerHTML='<div class="ns-head"><span class="ns-name">📝 '+
+        esc(st.name||"طالب لم يكتب اسمه بعد")+'</span>'+
+        '<span class="ns-score'+(st.finished?"":" pending")+'">'+
+        (st.finished?"⭐ "+st.score+"/"+questions.length+" ("+pct+"٪) ✓ أنهى"
+                    :"أجاب عن "+answered+"/"+questions.length+" — الدرجة حتى الآن "+st.score)+
+        '</span></div><details><summary>تفاصيل إجاباته سؤالاً سؤالاً</summary>'+detail+"</details>";
+      named.appendChild(card);
+    });
+  }
   var perQ=questions.map(function(it,qi){
     var ok=0,bad=0;
     ids.forEach(function(id){
@@ -1213,15 +1660,15 @@ $("end-quiz").addEventListener("click",function(){
 });
 
 /* ================= student ================= */
-var student={peer:null,conn:null,quiz:null,idx:0,score:0,animal:"🦁",answered:false,code:""};
+var student={peer:null,conn:null,quiz:null,idx:0,score:0,animal:"🦁",name:"",mode:"survey",title:"اختبارات بالرمز",answered:false,code:""};
 
 function joinQuiz(code){
   code=String(code||"").replace(/\D/g,"");
   if(code.length!==6){toast("الرمز ستة أرقام — تأكد منه");return}
-  student.code=code;student.idx=0;student.score=0;student.quiz=null;
+  student.code=code;student.idx=0;student.score=0;student.quiz=null;student.name="";
   show("screen-animal");
   $("connecting").classList.remove("hidden");
-  $("pick-animal").classList.add("hidden");
+  $("pick-identity").classList.add("hidden");
   $("connect-err").innerHTML="";
   document.querySelector("#connecting .spinner").classList.remove("hidden");
   $("connecting-sub").textContent="عم نوصّلك باختبار الرمز "+code+" … لحظة صغيرة يا بطل ⏳";
@@ -1249,9 +1696,15 @@ function joinQuiz(code){
       if(msg.type==="quiz"&&!settled){
         settled=true;clearTimeout(timeout);
         student.quiz=msg;
-        $("student-identity").textContent=identityText(msg.teacher,msg.subject);
+        student.mode=(msg.mode==="exam")?"exam":"survey";
+        student.title=msg.title||DEFAULT_TITLE;
+        renderHomeTitle(student.title);
+        $("student-identity").textContent=identityText(student.title,msg.teacher,msg.subject,student.mode);
         $("connecting").classList.add("hidden");
-        $("pick-animal").classList.remove("hidden");
+        $("pick-identity").classList.remove("hidden");
+        $("pick-animal").classList.toggle("hidden",student.mode==="exam");
+        $("pick-name").classList.toggle("hidden",student.mode!=="exam");
+        if(student.mode==="exam")setTimeout(function(){$("student-name").focus()},80);
       }
       else if(msg.type==="feedback"){onFeedback(msg)}
     });
@@ -1277,7 +1730,7 @@ function joinQuiz(code){
 }
 function showConnectError(msg){
   $("connecting").classList.remove("hidden");
-  $("pick-animal").classList.add("hidden");
+  $("pick-identity").classList.add("hidden");
   document.querySelector("#connecting .spinner").classList.add("hidden");
   $("connect-err").innerHTML='<div class="err-box">'+esc(msg)+
     '<div class="mt"><button class="btn btn-blue" id="retry-join">حاول مجدداً 🔄</button> '+
@@ -1309,16 +1762,36 @@ function showConnectError(msg){
   });
 })();
 
+function submitStudentName(){
+  var name=$("student-name").value.trim().replace(/\s+/g," ");
+  if(name.length<2){
+    $("name-err").innerHTML='<div class="err-box">اكتب اسمك أولاً يا بطل، حتى تظهر نتيجتك باسمك عند المعلّم 📝</div>';
+    $("student-name").focus();
+    return;
+  }
+  $("name-err").innerHTML="";
+  student.name=name.slice(0,40);
+  if(student.conn&&student.conn.open)student.conn.send({type:"identity",name:student.name});
+  startStudentQuiz();
+}
+$("name-start").addEventListener("click",submitStudentName);
+$("student-name").addEventListener("keydown",function(e){
+  if(e.key==="Enter")submitStudentName();
+});
+
 function startStudentQuiz(){
   student.idx=0;student.score=0;
-  $("quiz-identity").textContent=student.animal+"  "+identityText(student.quiz.teacher,student.quiz.subject);
+  var who=student.mode==="exam"?("📝 "+student.name):student.animal;
+  $("quiz-identity").textContent=who+"  •  "+
+    identityText(student.title,student.quiz.teacher,student.quiz.subject,student.mode);
   show("screen-quiz");
   renderStudentQuestion();
 }
 function renderStudentQuestion(){
   var qs=student.quiz.questions,qi=student.idx;
   student.answered=false;
-  $("q-progress-txt").textContent="السؤال "+(qi+1)+" من "+qs.length+"  "+student.animal;
+  $("q-progress-txt").textContent="السؤال "+(qi+1)+" من "+qs.length+"  "+
+    (student.mode==="exam"?("📝 "+student.name):student.animal);
   $("q-progress-bar").style.width=Math.round(qi/qs.length*100)+"%";
   $("quiz-q").textContent=qs[qi].q;
   $("feedback").textContent="";$("feedback").className="feedback";
@@ -1387,11 +1860,14 @@ function finishStudentQuiz(){
   var total=student.quiz.questions.length;
   var ratio=total?student.score/total:0;
   var stars=ratio>=0.8?3:(ratio>=0.5?2:1);
-  $("done-animal").textContent=student.animal;
-  $("done-msg").textContent=ratio>=0.85?"مذهل! أنت نجم الصف 🌟":
+  $("done-animal").textContent=student.mode==="exam"?"🎓":student.animal;
+  $("done-msg").textContent=ratio>=0.85?"مذهل! أنت نجم الاختبار 🌟":
     ratio>=0.55?"أحسنت يا بطل! 🎉":"محاولة شجاعة يا بطل! 💪";
   $("done-stars").textContent="⭐".repeat(stars)+"☆".repeat(3-stars);
-  $("done-detail").textContent="أجبت صح عن "+student.score+" من "+total+" أسئلة في «"+student.quiz.subject+"» مع "+student.quiz.teacher;
+  $("done-detail").textContent=(student.mode==="exam"&&student.name?student.name+"، ":"")+
+    "أجبت صح عن "+student.score+" من "+total+" أسئلة في «"+student.title+"» — "+
+    student.quiz.subject+" مع "+student.quiz.teacher+
+    (student.mode==="exam"?"، ووصلت نتيجتك باسمك إلى المعلّم.":"");
   show("screen-done");
 }
 
@@ -1421,6 +1897,8 @@ if(urlCode.length===6){
   $("join-code").value=urlCode;
   joinQuiz(urlCode);
 }
+setMode("survey");
+refreshIdentity();
 renderQuestions();
 })();
 </script>
