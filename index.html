@@ -2551,19 +2551,27 @@ $("open-quiz-file").addEventListener("change",function(){
    shell iframe, whose address opens nowhere for a student) does the QR
    fall back to the bare 6-digit code for manual entry. A bare number on
    a hosted page is what made phones Google the code instead of joining. */
+var PUBLIC_QUIZ_URL="https://abdokh57-ship-it.github.io/classroom-quiz/";
 function joinUrlFor(code,loc,embedded){
   loc=loc||window.location;
   if(embedded===undefined){
     try{embedded=(window.self!==window.top)}catch(e){embedded=true}
   }
-  if(embedded)return null;
-  if(loc.protocol!=="http:"&&loc.protocol!=="https:")return null;
+  /* The QR must ALWAYS carry the full public address. A bare 6-digit
+     code makes phones Google the number instead of joining (seen on
+     device 2026-12-14). Even when the teacher page is opened inside an
+     app shell or a local file, the student scan must land on the fixed
+     public page with the code, so fall back to it. */
+  if(embedded)return PUBLIC_QUIZ_URL+"?code="+encodeURIComponent(code);
+  if(loc.protocol!=="http:"&&loc.protocol!=="https:")
+    return PUBLIC_QUIZ_URL+"?code="+encodeURIComponent(code);
   var host=String(loc.hostname||"").toLowerCase();
-  if(!host)return null;
-  if(host==="localhost"||host.slice(-10)===".localhost"||
-     host==="127.0.0.1"||host==="::1"||host.slice(-6)===".local")return null;
+  if(!host||host==="localhost"||host.slice(-10)===".localhost"||
+     host==="127.0.0.1"||host==="::1"||host.slice(-6)===".local")
+    return PUBLIC_QUIZ_URL+"?code="+encodeURIComponent(code);
   var path=loc.pathname||"/";
-  if(path.indexOf("/spaces/v2/")!==-1||path.indexOf("/ts-spaces/")!==-1)return null;
+  if(path.indexOf("/spaces/v2/")!==-1||path.indexOf("/ts-spaces/")!==-1)
+    return PUBLIC_QUIZ_URL+"?code="+encodeURIComponent(code);
   /* Origin + path only: drop any other query/hash so nothing but the
      join code travels in the QR. */
   return loc.origin+path+"?code="+encodeURIComponent(code);
